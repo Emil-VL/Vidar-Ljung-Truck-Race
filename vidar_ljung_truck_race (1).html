@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vidar Ljung Truck Race – English Grammar & Snake</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vl-green: #073B21;
+            --vl-green-mid: #0E5632;
+            --vl-sage: #E8F2EC;
+            --vl-cream: #FAFBF9;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F3F7F4;
+            color: #073B21;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        .font-display {
+            font-family: 'Quicksand', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E8F2EC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8BB59E;
+            border-radius: 9999px;
+        }
+        .vl-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0 #042414;
+        }
+        .vl-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #042414;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 10px 28px rgba(7, 59, 33, 0.15); }
+            50% { box-shadow: 0 14px 36px rgba(7, 59, 33, 0.28); }
+        }
+        .arena-frame {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-[#F6F9F7] via-[#EDF4EF] to-[#E3EDE7] select-none">
+
+    <!-- TOP HEADER WITH VIDAR LJUNG BRANDING -->
+    <header class="w-full bg-white/95 backdrop-blur-sm border-b border-[#073B21]/15 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-20 shadow-sm">
+        <div class="flex items-center gap-3.5">
+            <!-- Vidar Ljung Inline SVG Logo -->
+            <div class="flex items-center gap-2.5">
+                <svg class="h-11 sm:h-12 w-auto shrink-0" viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vidar Ljung - Den lilla skolan med det stora hjärtat">
+                    <path d="M36 96V22" stroke="#073B21" stroke-width="5.2" stroke-linecap="round"/>
+                    <path d="M36 42C24 28 21 13 28 9C35 5 43 18 36 42Z" stroke="#073B21" stroke-width="4.8" stroke-linejoin="round"/>
+                    <path d="M36 62C19 52 9 39 14 33C19 27 32 38 36 62Z" stroke="#073B21" stroke-width="4.8" stroke-linejoin="round"/>
+                    <path d="M36 54C49 40 58 29 63 34C68 39 58 53 36 54Z" stroke="#073B21" stroke-width="4.8" stroke-linejoin="round"/>
+                    <text x="80" y="48" fill="#073B21" font-family="'Quicksand', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="42" letter-spacing="4">VIDAR</text>
+                    <text x="80" y="88" fill="#073B21" font-family="'Quicksand', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="42" letter-spacing="4">LJUNG</text>
+                    <text x="82" y="106" fill="#073B21" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="9.5" letter-spacing="2.4">DEN LILLA SKOLAN MED</text>
+                    <text x="82" y="118" fill="#073B21" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="9.5" letter-spacing="2.4">DET STORA HJÄRTAT</text>
+                </svg>
+            </div>
+            <div class="hidden md:block h-8 w-px bg-[#073B21]/15"></div>
+            <div class="hidden md:block">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#073B21] bg-[#E8F2EC] px-2.5 py-1 rounded-lg">
+                    🚛 Semi-Truck Grammar Race
+                </span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Connection status -->
+            <div id="syncBadge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F2EC] border border-[#073B21]/15 text-xs font-bold text-[#073B21]">
+                <span id="syncDot" class="w-2 h-2 rounded-full bg-[#12663B]"></span>
+                <span id="syncText">Classroom Mode</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-full max-w-7xl mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-5 sm:gap-6 items-start justify-center">
+
+        <!-- LEFT / CENTER: LOBBY OR SQUARE GAME ARENA -->
+        <div class="w-full lg:flex-1 flex flex-col items-center">
+
+            <!-- VIEW 1: START / LOBBY -->
+            <section id="lobbyView" class="w-full max-w-2xl bg-white border border-[#073B21]/15 rounded-3xl p-5 sm:p-8 shadow-xl shadow-[#073B21]/5">
+                <div class="text-center mb-6">
+                    <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                        <span class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#E8F2EC] border border-[#073B21]/15 text-[#073B21] text-xs font-extrabold uppercase tracking-widest">
+                            🌿 Vidar Ljung English Arena
+                        </span>
+                        <button id="openAllTimeModalBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer shadow-xs">
+                            <span>🏆</span>
+                            <span>All-Time Highscore</span>
+                        </button>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold text-[#073B21] mb-2">
+                        Welcome to the Truck Depot!
+                    </h1>
+                    <p class="text-[#073B21]/75 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
+                        Enter your name to join the classroom lobby. Drive your Vidar Ljung semi-truck, collect colorful road cargo to grow longer, and pass an <strong class="text-[#073B21]">English grammar check</strong> every <strong class="text-[#073B21]">7th item</strong>!
+                    </p>
+                </div>
+
+                <!-- Player Name Entry Form -->
+                <div id="joinFormContainer" class="bg-[#F4F8F5] border border-[#073B21]/15 rounded-2xl p-4 sm:p-5 mb-6">
+                    <label for="playerNameInput" class="block text-xs font-extrabold uppercase tracking-wider text-[#073B21] mb-2">
+                        Driver Name / Nickname
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input
+                            type="text"
+                            id="playerNameInput"
+                            maxlength="18"
+                            placeholder="e.g. Emma, Noah, Turbo-Alex..."
+                            class="flex-1 px-4 py-3 rounded-xl bg-white border-2 border-[#073B21]/20 text-[#073B21] placeholder-[#073B21]/40 focus:outline-none focus:border-[#073B21] font-bold text-base"
+                        />
+                        <button
+                            id="joinLobbyBtn"
+                            type="button"
+                            class="px-6 py-3 rounded-xl bg-[#073B21] hover:bg-[#0E5632] text-white font-extrabold text-base vl-btn cursor-pointer"
+                        >
+                            Enter Lobby ➔
+                        </button>
+                    </div>
+                    <p id="nameErrorMsg" class="text-rose-600 text-xs font-bold mt-2 hidden">
+                        Please enter a name (at least 2 characters) first!
+                    </p>
+                </div>
+
+                <!-- Active Lobby Box (shown after name entry) -->
+                <div id="activeLobbyBox" class="hidden mb-6 bg-[#E8F2EC] border-2 border-[#073B21]/25 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <p class="text-xs text-[#0E5632] font-extrabold uppercase tracking-wider">Checked-In Driver</p>
+                            <h2 class="text-xl font-extrabold text-[#073B21] flex items-center gap-2">
+                                <span>🚛</span> <span id="currentPlayerDisplay">Driver</span>
+                            </h2>
+                        </div>
+                        <button
+                            id="startGameBtn"
+                            type="button"
+                            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#073B21] hover:bg-[#0E5632] text-white font-black text-lg vl-btn cursor-pointer flex items-center justify-center gap-2"
+                        >
+                            <span>START DRIVING</span>
+                            <span>🏁</span>
+                        </button>
+                    </div>
+
+                    <!-- Drivers in Lobby -->
+                    <div class="border-t border-[#073B21]/15 pt-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-[#073B21]">
+                                Drivers in Lobby (<span id="lobbyCount">1</span>)
+                            </span>
+                            <span class="text-[11px] font-semibold text-[#073B21]/65">Live classroom roster</span>
+                        </div>
+                        <div id="lobbyPlayersList" class="flex flex-wrap gap-2">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collectible Vehicle Emojis Legend -->
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#073B21]">Collectible Cargo on the Road</span>
+                    <span class="text-xs font-bold text-[#0E5632]">Every 7th pickup = +50 pts Grammar Quiz!</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+                    <div class="bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-3 hover:border-rose-400 transition">
+                        <div class="text-3xl mb-1">⛽</div>
+                        <div class="text-xs font-extrabold text-[#073B21]">Fuel Pump</div>
+                        <div class="text-[11px] text-rose-700 font-bold">+10 pts</div>
+                    </div>
+                    <div class="bg-blue-50/80 border-2 border-blue-200 rounded-2xl p-3 hover:border-blue-400 transition">
+                        <div class="text-3xl mb-1">🚨</div>
+                        <div class="text-xs font-extrabold text-[#073B21]">Turbo Siren</div>
+                        <div class="text-[11px] text-blue-700 font-bold">+15 pts</div>
+                    </div>
+                    <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3 hover:border-amber-400 transition">
+                        <div class="text-3xl mb-1">🚦</div>
+                        <div class="text-xs font-extrabold text-[#073B21]">Traffic Light</div>
+                        <div class="text-[11px] text-amber-700 font-bold">+20 pts</div>
+                    </div>
+                    <div class="bg-orange-50/80 border-2 border-orange-200 rounded-2xl p-3 hover:border-orange-400 transition">
+                        <div class="text-3xl mb-1">🚧</div>
+                        <div class="text-xs font-extrabold text-[#073B21]">Road Barrier</div>
+                        <div class="text-[11px] text-orange-700 font-bold">+15 pts</div>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-3 hover:border-emerald-400 transition">
+                        <div class="text-3xl mb-1">🔋</div>
+                        <div class="text-xs font-extrabold text-[#073B21]">Power Cell</div>
+                        <div class="text-[11px] text-emerald-700 font-bold">+20 pts</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: SQUARE GAME ARENA -->
+            <section id="gameView" class="hidden w-full flex flex-col items-center">
+                <!-- HUD above canvas -->
+                <div class="w-full max-w-[560px] bg-white border border-[#073B21]/20 rounded-2xl p-3 mb-3 flex items-center justify-between gap-2 shadow-md">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-[#073B21] text-white flex items-center justify-center text-lg shadow-sm">
+                            🚛
+                        </div>
+                        <div>
+                            <div id="hudPlayerName" class="font-extrabold text-sm text-[#073B21] leading-tight">Driver</div>
+                            <div class="text-[11px] font-semibold text-[#073B21]/70">Trailers: <span id="hudTrailers" class="text-[#073B21] font-extrabold">1</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Progress dots to next English grammar question (7 pickups) -->
+                    <div class="flex flex-col items-center">
+                        <span class="text-[10px] uppercase tracking-wider text-[#073B21]/75 font-extrabold mb-1">
+                            Grammar Check: <span id="grammarProgressText" class="text-[#073B21]">0 / 7</span>
+                        </span>
+                        <div class="flex items-center gap-1" id="grammarProgressDots">
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E8F2EC] border border-[#073B21]/30 transition-all"></span>
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E8F2EC] border border-[#073B21]/30 transition-all"></span>
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E8F2EC] border border-[#073B21]/30 transition-all"></span>
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E8F2EC] border border-[#073B21]/30 transition-all"></span>
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E8F2EC] border border-[#073B21]/30 transition-all"></span>
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E8F2EC] border border-[#073B21]/30 transition-all"></span>
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E8F2EC] border border-[#073B21]/30 transition-all"></span>
+                        </div>
+                    </div>
+
+                    <!-- Score -->
+                    <div class="text-right">
+                        <div class="text-[10px] uppercase tracking-wider text-[#073B21]/70 font-extrabold">Score</div>
+                        <div id="hudScore" class="font-display text-2xl font-bold text-[#073B21] leading-none">0</div>
+                    </div>
+                </div>
+
+                <!-- SQUARE ARENA CANVAS -->
+                <div class="relative w-full max-w-[560px] aspect-square bg-[#073B21] rounded-2xl p-2.5 border-2 border-[#073B21] arena-frame shadow-2xl">
+                    <canvas id="gameCanvas" class="w-full h-full rounded-xl block bg-[#12261B]"></canvas>
+
+                    <!-- Countdown overlay (used both at start and after answering a grammar question) -->
+                    <div id="countdownOverlay" class="hidden absolute inset-2.5 rounded-xl bg-[#073B21]/80 backdrop-blur-[3px] flex flex-col items-center justify-center z-10 pointer-events-none">
+                        <div id="countdownLabel" class="text-[#A7D7BE] text-sm sm:text-base font-extrabold uppercase tracking-widest mb-2">Get Ready!</div>
+                        <div id="countdownNumber" class="font-display text-7xl sm:text-8xl font-bold text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)] transition-transform duration-200">3</div>
+                        <div class="text-white/90 text-xs sm:text-sm font-semibold mt-3 bg-[#042414]/70 px-3.5 py-1.5 rounded-full border border-white/15">
+                            Steer with Arrow Keys, WASD, or Swipe
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls below arena -->
+                <div class="w-full max-w-[560px] mt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button id="backToLobbyBtn" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-[#E8F2EC] border border-[#073B21]/20 text-xs font-extrabold text-[#073B21] transition cursor-pointer shadow-sm">
+                        ← Back to Lobby
+                    </button>
+
+                    <!-- Touch D-Pad for tablets/phones -->
+                    <div class="grid grid-cols-3 gap-1.5 sm:hidden">
+                        <div></div>
+                        <button type="button" data-dir="UP" class="touch-dir-btn w-14 h-12 rounded-xl bg-white active:bg-[#073B21] active:text-white border border-[#073B21]/25 text-[#073B21] flex items-center justify-center text-xl font-bold shadow-sm">▲</button>
+                        <div></div>
+                        <button type="button" data-dir="LEFT" class="touch-dir-btn w-14 h-12 rounded-xl bg-white active:bg-[#073B21] active:text-white border border-[#073B21]/25 text-[#073B21] flex items-center justify-center text-xl font-bold shadow-sm">◀</button>
+                        <button type="button" data-dir="DOWN" class="touch-dir-btn w-14 h-12 rounded-xl bg-white active:bg-[#073B21] active:text-white border border-[#073B21]/25 text-[#073B21] flex items-center justify-center text-xl font-bold shadow-sm">▼</button>
+                        <button type="button" data-dir="RIGHT" class="touch-dir-btn w-14 h-12 rounded-xl bg-white active:bg-[#073B21] active:text-white border border-[#073B21]/25 text-[#073B21] flex items-center justify-center text-xl font-bold shadow-sm">▶</button>
+                    </div>
+
+                    <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#073B21]/75">
+                        <span class="px-2 py-1 rounded bg-white border border-[#073B21]/20 font-mono text-[#073B21] font-bold">W A S D</span>
+                        <span>or</span>
+                        <span class="px-2 py-1 rounded bg-white border border-[#073B21]/20 font-mono text-[#073B21] font-bold">▲ ▼ ◀ ▶</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- RIGHT CORNER: TOP 5 HIGHSCORE (TODAY'S LIVE & ALL-TIME TAB) -->
+        <aside class="w-full lg:w-80 xl:w-96 bg-white border border-[#073B21]/15 rounded-3xl p-5 shadow-xl shadow-[#073B21]/5 shrink-0">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-[#E8F2EC] border border-[#073B21]/15 flex items-center justify-center text-xl">
+                        🏆
+                    </div>
+                    <div>
+                        <h2 id="sidebarBoardTitle" class="font-display text-lg font-bold text-[#073B21] tracking-wide leading-none">
+                            TODAY'S TOP 5
+                        </h2>
+                        <p id="sidebarBoardSubtitle" class="text-[11px] font-semibold text-[#073B21]/65 mt-0.5">Live Daily Highscore</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-[#073B21] text-white text-[10px] font-extrabold tracking-wider flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    LIVE
+                </span>
+            </div>
+
+            <!-- Toggle between Today's Live Highscore and All-Time Top Highscore -->
+            <div class="grid grid-cols-2 gap-1.5 bg-[#F4F8F5] p-1 rounded-xl border border-[#073B21]/10 mb-4">
+                <button id="tabTodayBtn" type="button" class="py-1.5 px-2 rounded-lg bg-[#073B21] text-white text-xs font-extrabold transition cursor-pointer">
+                    📅 Today's Live
+                </button>
+                <button id="tabAllTimeBtn" type="button" class="py-1.5 px-2 rounded-lg text-[#073B21]/75 hover:text-[#073B21] text-xs font-extrabold transition cursor-pointer">
+                    👑 All-Time Top
+                </button>
+            </div>
+
+            <!-- Top 5 List -->
+            <div id="highscoreList" class="space-y-2.5 mb-5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Active drivers on the road -->
+            <div class="border-t border-[#073B21]/10 pt-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#073B21]/75 mb-2.5 flex items-center justify-between">
+                    <span>On the Road Now</span>
+                    <span id="activeDriversCount" class="text-[#0E5632] font-extrabold">0 active</span>
+                </h3>
+                <div id="liveDriversList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+                    <p class="text-xs text-[#073B21]/50 italic">No trucks on the road yet...</p>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- FOOTER WITH DISCREET CREDIT IN BOTTOM RIGHT CORNER -->
+    <footer class="w-full px-4 py-2.5 flex items-center justify-between text-[11px] text-[#073B21]/55">
+        <span class="hidden sm:inline">Vidar Ljung – Den lilla skolan med det stora hjärtat</span>
+        <span class="ml-auto font-medium tracking-wide">made by Emil Larsson - Vidar Ljung Eskilstuna</span>
+    </footer>
+
+    <!-- MODAL 1: ENGLISH GRAMMAR CHECKPOINT (EVERY 7TH ITEM) -->
+    <div id="grammarModal" class="hidden fixed inset-0 bg-[#073B21]/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-white border-2 border-[#073B21] rounded-3xl p-6 sm:p-7 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-[#073B21] text-white text-xs font-extrabold uppercase tracking-wider">
+                    🛑 English Grammar Check!
+                </span>
+                <span id="grammarCategoryBadge" class="text-xs font-extrabold text-[#073B21] bg-[#E8F2EC] border border-[#073B21]/15 px-2.5 py-1 rounded-lg">
+                    Verb Tenses
+                </span>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-[#073B21] mb-1.5">
+                Answer to Keep Rolling!
+            </h3>
+            <p class="text-xs font-semibold text-[#073B21]/70 mb-4">
+                You loaded 7 colorful road items onto your trailer! A correct answer awards <strong class="text-[#0E5632]">+50 bonus points</strong>.
+            </p>
+
+            <!-- Question Box -->
+            <div class="bg-[#F4F8F5] border border-[#073B21]/15 rounded-2xl p-4 mb-4">
+                <p id="grammarQuestionText" class="text-base sm:text-lg font-extrabold text-[#073B21] leading-snug">
+                    Loading question...
+                </p>
+            </div>
+
+            <!-- Options -->
+            <div id="grammarOptionsContainer" class="space-y-2.5 mb-4">
+                <!-- Buttons created dynamically -->
+            </div>
+
+            <!-- Feedback Box -->
+            <div id="grammarFeedbackBox" class="hidden rounded-2xl p-4 mb-4 border">
+                <div id="grammarFeedbackTitle" class="font-extrabold text-sm mb-1"></div>
+                <p id="grammarFeedbackExplanation" class="text-xs font-medium leading-relaxed"></p>
+            </div>
+
+            <!-- Continue Button -->
+            <button id="continueAfterGrammarBtn" type="button" class="hidden w-full py-3.5 rounded-xl bg-[#073B21] hover:bg-[#0E5632] text-white font-black text-base vl-btn cursor-pointer">
+                Continue Driving! 🚛💨
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GAME OVER -->
+    <div id="gameOverModal" class="hidden fixed inset-0 bg-[#073B21]/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white border-2 border-[#073B21] rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 rounded-2xl bg-rose-100 border border-rose-300 flex items-center justify-center text-4xl mx-auto mb-3">
+                💥
+            </div>
+            <h2 class="font-display text-3xl font-bold text-[#073B21] mb-1">TRAFFIC CRASH!</h2>
+            <p id="gameOverReason" class="text-sm font-semibold text-[#073B21]/70 mb-5">You hit the guardrail or your own trailer.</p>
+
+            <div class="grid grid-cols-3 gap-2 bg-[#F4F8F5] border border-[#073B21]/15 rounded-2xl p-4 mb-6">
+                <div>
+                    <div class="text-[11px] text-[#073B21]/65 uppercase font-extrabold">Final Score</div>
+                    <div id="finalScoreDisplay" class="font-display text-2xl font-bold text-[#073B21]">0</div>
+                </div>
+                <div>
+                    <div class="text-[11px] text-[#073B21]/65 uppercase font-extrabold">Trailers</div>
+                    <div id="finalTrailersDisplay" class="font-display text-2xl font-bold text-[#0E5632]">0</div>
+                </div>
+                <div>
+                    <div class="text-[11px] text-[#073B21]/65 uppercase font-extrabold">Grammar</div>
+                    <div id="finalGrammarDisplay" class="font-display text-2xl font-bold text-[#073B21]">0/0</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="playAgainBtn" type="button" class="flex-1 py-3.5 rounded-xl bg-[#073B21] hover:bg-[#0E5632] text-white font-extrabold text-base vl-btn cursor-pointer">
+                    Drive Again 🔄
+                </button>
+                <button id="gameOverLobbyBtn" type="button" class="px-5 py-3.5 rounded-xl bg-[#E8F2EC] hover:bg-[#D5E7DC] text-[#073B21] font-extrabold text-sm border border-[#073B21]/15 cursor-pointer">
+                    Back to Lobby
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ALL-TIME TOP HIGHSCORE (HALL OF FAME) -->
+    <div id="allTimeModal" class="hidden fixed inset-0 bg-[#073B21]/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-white border-2 border-[#073B21] rounded-3xl p-6 sm:p-7 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-2xl">
+                        👑
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-[#073B21] leading-none">
+                            ALL-TIME HIGHSCORE
+                        </h3>
+                        <p class="text-xs font-semibold text-[#073B21]/65 mt-1">Vidar Ljung Eternal Hall of Fame</p>
+                    </div>
+                </div>
+                <button id="closeAllTimeModalBtn" type="button" class="w-8 h-8 rounded-lg bg-[#E8F2EC] hover:bg-[#D5E7DC] text-[#073B21] font-extrabold cursor-pointer">✕</button>
+            </div>
+
+            <div id="allTimeModalList" class="space-y-2.5 overflow-y-auto pr-1 flex-1 mb-5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <button id="closeAllTimeModalBtn2" type="button" class="w-full py-3 rounded-xl bg-[#073B21] hover:bg-[#0E5632] text-white font-extrabold text-sm vl-btn cursor-pointer">
+                Close Hall of Fame
+            </button>
+        </div>
+    </div>
+
+    <!-- GAME ENGINE & LEADERBOARD LOGIC -->
+    <script>
+        // =========================================================================
+        // 1. LEADERBOARD & LOBBY STATE (DAILY LIVE + ETERNAL ALL-TIME)
+        // =========================================================================
+        const STORAGE_KEY_ALLTIME = 'vl_truck_alltime_v1';
+        const STORAGE_KEY_DAILY = 'vl_truck_daily_v1';
+
+        function getTodayDateString() {
+            const d = new Date();
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        const DEFAULT_ALLTIME_SCORES = [
+            { id: 'bot-all-1', name: 'Captain Vidar', score: 310, trailers: 14, date: 'All-Time Legend' },
+            { id: 'bot-all-2', name: 'Grammar Grace', score: 255, trailers: 12, date: 'All-Time Legend' },
+            { id: 'bot-all-3', name: 'Diesel Danny', score: 195, trailers: 9, date: 'All-Time Legend' },
+            { id: 'bot-all-4', name: 'Turbo Tessa', score: 150, trailers: 7, date: 'All-Time Legend' },
+            { id: 'bot-all-5', name: 'Hauler Hugo', score: 110, trailers: 5, date: 'All-Time Legend' }
+        ];
+
+        const DEFAULT_DAILY_SCORES = [
+            { id: 'bot-day-1', name: 'Ljung Express', score: 140, trailers: 6, dayKey: getTodayDateString() },
+            { id: 'bot-day-2', name: 'Grammar Scout', score: 105, trailers: 5, dayKey: getTodayDateString() },
+            { id: 'bot-day-3', name: 'Road Runner', score: 75, trailers: 3, dayKey: getTodayDateString() }
+        ];
+
+        function loadLocalAllTime() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_ALLTIME);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return [...DEFAULT_ALLTIME_SCORES];
+        }
+
+        function loadLocalDaily() {
+            const today = getTodayDateString();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_DAILY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.dayKey === today && Array.isArray(parsed.scores)) {
+                        return parsed.scores;
+                    }
+                }
+            } catch (e) {}
+            return [...DEFAULT_DAILY_SCORES];
+        }
+
+        function saveLocalScores() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ALLTIME, JSON.stringify(allTimeHighscores));
+                localStorage.setItem(STORAGE_KEY_DAILY, JSON.stringify({
+                    dayKey: getTodayDateString(),
+                    scores: dailyHighscores
+                }));
+            } catch (e) {}
+        }
+
+        let allTimeHighscores = loadLocalAllTime();
+        let dailyHighscores = loadLocalDaily();
+        let currentSidebarTab = 'today'; // 'today' | 'alltime'
+        let lobbyPlayers = [];
+
+        let playerProfile = {
+            id: 'player-' + Math.random().toString(36).substring(2, 10),
+            name: '',
+            bestTodayScore: 0,
+            bestAllTimeScore: 0,
+            currentScore: 0,
+            status: 'lobby',
+            updatedAt: Date.now()
+        };
+
+        // =========================================================================
+        // 2. ENGLISH GRAMMAR QUESTION BANK
+        // =========================================================================
+        const GRAMMAR_QUESTIONS = [
+            {
+                category: "Subject-Verb Agreement",
+                question: "Choose the correct verb: 'The heavy semi-truck ___ down the highway every morning.'",
+                options: ["drives", "drive", "driving", "driven"],
+                correctIndex: 0,
+                explanation: "With a singular third-person subject ('The heavy semi-truck' = it), we add -s to the present simple verb: 'drives'."
+            },
+            {
+                category: "Subject-Verb Agreement",
+                question: "Which sentence is grammatically correct?",
+                options: ["The drivers have checked their tires.", "The drivers has checked their tires.", "The drivers having checked their tires.", "The drivers is checking their tires."],
+                correctIndex: 0,
+                explanation: "'The drivers' is plural, so it takes the plural auxiliary verb 'have'."
+            },
+            {
+                category: "Verb Tenses (Past Simple)",
+                question: "Complete the sentence: 'Yesterday, our class ___ a story about transport.'",
+                options: ["wrote", "writed", "written", "writes"],
+                correctIndex: 0,
+                explanation: "'Write' is an irregular verb. Its past simple form is 'wrote'."
+            },
+            {
+                category: "Verb Tenses (Present Continuous)",
+                question: "Choose the right form: 'Look! The mechanic ___ the engine right now.'",
+                options: ["is repairing", "repairs", "repaired", "are repairing"],
+                correctIndex: 0,
+                explanation: "Actions happening right now use the present continuous: 'is + -ing' ('is repairing')."
+            },
+            {
+                category: "Articles (a / an / the)",
+                question: "Which article fits best: 'We packed ___ extra battery for the long journey.'",
+                options: ["an", "a", "those", "many"],
+                correctIndex: 0,
+                explanation: "We use 'an' before words starting with a vowel sound ('extra')."
+            },
+            {
+                category: "Articles (a / an / the)",
+                question: "Choose the correct option: 'She is ___ honest and careful truck driver.'",
+                options: ["an", "a", "two", "these"],
+                correctIndex: 0,
+                explanation: "The 'h' in 'honest' is silent, so the word begins with a vowel sound and takes 'an'."
+            },
+            {
+                category: "Prepositions",
+                question: "Fill in the blank: 'The toolbox is ___ the back of the truck.'",
+                options: ["in", "at", "between", "into"],
+                correctIndex: 0,
+                explanation: "When something is enclosed inside a vehicle or container, we use 'in'."
+            },
+            {
+                category: "Prepositions of Time",
+                question: "Complete the sentence: 'The delivery arrives ___ Monday morning.'",
+                options: ["on", "in", "at", "by"],
+                correctIndex: 0,
+                explanation: "We always use the preposition 'on' with days of the week ('on Monday')."
+            },
+            {
+                category: "Irregular Plurals",
+                question: "What is the correct plural form of the noun 'person'?",
+                options: ["people", "persons", "peoples", "persones"],
+                correctIndex: 0,
+                explanation: "'People' is the standard irregular plural of 'person'."
+            },
+            {
+                category: "Irregular Plurals",
+                question: "Choose the correct plural: 'Two ___ crossed the bridge before our truck.'",
+                options: ["mice", "mouses", "mouse", "mices"],
+                correctIndex: 0,
+                explanation: "'Mouse' has an irregular plural form: 'mice'."
+            },
+            {
+                category: "Comparatives & Superlatives",
+                question: "Complete the sentence: 'A semi-truck is much ___ than a regular car.'",
+                options: ["heavier", "more heavy", "heaviest", "most heavy"],
+                correctIndex: 0,
+                explanation: "For two-syllable adjectives ending in -y ('heavy'), change -y to -ier for the comparative: 'heavier'."
+            },
+            {
+                category: "Comparatives & Superlatives",
+                question: "Choose the superlative: 'That was the ___ road trip of the entire year!'",
+                options: ["best", "better", "goodest", "most good"],
+                correctIndex: 0,
+                explanation: "'Good' is irregular: good -> better -> best."
+            },
+            {
+                category: "Pronouns",
+                question: "Pick the right pronoun: 'Sam and ___ are loading the fuel cans.'",
+                options: ["I", "me", "my", "mine"],
+                correctIndex: 0,
+                explanation: "'I' is a subject pronoun because Sam and I are doing the action."
+            },
+            {
+                category: "Possessives",
+                question: "Choose the correct word: 'The truck lost ___ front hubcap on the bumpy road.'",
+                options: ["its", "it's", "its'", "their"],
+                correctIndex: 0,
+                explanation: "'Its' (without an apostrophe) shows possession. 'It's' means 'it is'."
+            },
+            {
+                category: "Countable & Uncountable Nouns",
+                question: "Which word completes the sentence: 'How ___ fuel is left in the tank?'",
+                options: ["much", "many", "few", "several"],
+                correctIndex: 0,
+                explanation: "'Fuel' is an uncountable noun, so we ask 'How much fuel...?'"
+            },
+            {
+                category: "Conditional Sentences",
+                question: "Complete the first conditional: 'If we ___ early, we will beat the traffic.'",
+                options: ["leave", "will leave", "left", "leaving"],
+                correctIndex: 0,
+                explanation: "In a first conditional sentence (If + present simple, will + verb), use present simple 'leave' in the if-clause."
+            },
+            {
+                category: "Question Tags",
+                question: "Add the right question tag: 'You checked the mirrors, ___?'",
+                options: ["didn't you", "did you", "don't you", "aren't you"],
+                correctIndex: 0,
+                explanation: "A positive past simple statement ('checked') takes a negative past simple tag ('didn't you?')."
+            },
+            {
+                category: "Adverbs vs. Adjectives",
+                question: "Choose the correct word: 'The driver steered ___ around the sharp corner.'",
+                options: ["carefully", "careful", "carefulness", "more careful"],
+                correctIndex: 0,
+                explanation: "We need an adverb ('carefully') to describe how the verb 'steered' was performed."
+            }
+        ];
+
+        let unusedQuestionIndices = [];
+
+        function getNextGrammarQuestion() {
+            if (unusedQuestionIndices.length === 0) {
+                unusedQuestionIndices = GRAMMAR_QUESTIONS.map((_, idx) => idx);
+            }
+            const randPos = Math.floor(Math.random() * unusedQuestionIndices.length);
+            const qIndex = unusedQuestionIndices.splice(randPos, 1)[0];
+            return GRAMMAR_QUESTIONS[qIndex];
+        }
+
+        // =========================================================================
+        // 3. SCORE SUBMISSION & PRESENCE
+        // =========================================================================
+        function syncPlayerPresence() {
+            if (!playerProfile.name) return;
+            playerProfile.updatedAt = Date.now();
+
+            const idx = lobbyPlayers.findIndex(p => p.id === playerProfile.id);
+            if (idx >= 0) {
+                lobbyPlayers[idx] = { ...playerProfile };
+            } else {
+                lobbyPlayers.push({ ...playerProfile });
+            }
+            renderLobby();
+        }
+
+        function submitHighscore(score, trailers) {
+            if (!playerProfile.name || score <= 0) return;
+
+            const todayStr = getTodayDateString();
+            if (score > playerProfile.bestTodayScore) playerProfile.bestTodayScore = score;
+            if (score > playerProfile.bestAllTimeScore) playerProfile.bestAllTimeScore = score;
+
+            // 1. Update Today's Live Highscore
+            const dayIdx = dailyHighscores.findIndex(h => h.id === playerProfile.id || h.name.toLowerCase() === playerProfile.name.toLowerCase());
+            if (dayIdx >= 0) {
+                if (score > dailyHighscores[dayIdx].score) {
+                    dailyHighscores[dayIdx].score = score;
+                    dailyHighscores[dayIdx].trailers = trailers;
+                }
+            } else {
+                dailyHighscores.push({
+                    id: playerProfile.id,
+                    name: playerProfile.name,
+                    score: score,
+                    trailers: trailers,
+                    dayKey: todayStr
+                });
+            }
+
+            // 2. Update Eternal All-Time Highscore
+            const allIdx = allTimeHighscores.findIndex(h => h.id === playerProfile.id || h.name.toLowerCase() === playerProfile.name.toLowerCase());
+            if (allIdx >= 0) {
+                if (score > allTimeHighscores[allIdx].score) {
+                    allTimeHighscores[allIdx].score = score;
+                    allTimeHighscores[allIdx].trailers = trailers;
+                    allTimeHighscores[allIdx].date = todayStr;
+                }
+            } else {
+                allTimeHighscores.push({
+                    id: playerProfile.id,
+                    name: playerProfile.name,
+                    score: score,
+                    trailers: trailers,
+                    date: todayStr
+                });
+            }
+
+            saveLocalScores();
+            renderHighscores();
+            renderAllTimeModal();
+        }
+
+        // =========================================================================
+        // 4. UI RENDERING (TOP 5 HIGHSCORE, ALL-TIME MODAL & LOBBY)
+        // =========================================================================
+        function renderHighscores() {
+            const container = document.getElementById('highscoreList');
+            const titleEl = document.getElementById('sidebarBoardTitle');
+            const subtitleEl = document.getElementById('sidebarBoardSubtitle');
+            const tabTodayBtn = document.getElementById('tabTodayBtn');
+            const tabAllTimeBtn = document.getElementById('tabAllTimeBtn');
+
+            let sourceList = [];
+            if (currentSidebarTab === 'today') {
+                titleEl.textContent = "TODAY'S TOP 5";
+                subtitleEl.textContent = `Live Highscore (${getTodayDateString()})`;
+                tabTodayBtn.className = "py-1.5 px-2 rounded-lg bg-[#073B21] text-white text-xs font-extrabold transition cursor-pointer";
+                tabAllTimeBtn.className = "py-1.5 px-2 rounded-lg text-[#073B21]/75 hover:text-[#073B21] text-xs font-extrabold transition cursor-pointer";
+                sourceList = dailyHighscores;
+            } else {
+                titleEl.textContent = "ALL-TIME TOP 5";
+                subtitleEl.textContent = "Vidar Ljung Eternal Records";
+                tabAllTimeBtn.className = "py-1.5 px-2 rounded-lg bg-[#073B21] text-white text-xs font-extrabold transition cursor-pointer";
+                tabTodayBtn.className = "py-1.5 px-2 rounded-lg text-[#073B21]/75 hover:text-[#073B21] text-xs font-extrabold transition cursor-pointer";
+                sourceList = allTimeHighscores;
+            }
+
+            const sorted = [...sourceList]
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 5);
+
+            const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
+            const rowStyles = [
+                'bg-[#E8F2EC] border-[#073B21]/30',
+                'bg-[#F4F8F5] border-[#073B21]/15',
+                'bg-[#F4F8F5] border-[#073B21]/15',
+                'bg-white border-[#073B21]/10',
+                'bg-white border-[#073B21]/10'
+            ];
+
+            container.innerHTML = sorted.map((entry, i) => {
+                const isMe = playerProfile.name && entry.name.toLowerCase() === playerProfile.name.toLowerCase();
+                return `
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl border ${rowStyles[i]} ${isMe ? 'ring-2 ring-[#073B21]' : ''}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 text-center font-extrabold text-sm ${i < 3 ? 'text-lg' : 'text-[#073B21]/60'}">${medals[i]}</span>
+                            <div class="truncate">
+                                <div class="font-extrabold text-sm text-[#073B21] truncate flex items-center gap-1.5">
+                                    <span>${escapeHtml(entry.name)}</span>
+                                    ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#073B21] text-white font-bold">YOU</span>' : ''}
+                                </div>
+                                <div class="text-[11px] font-semibold text-[#073B21]/65">${entry.trailers || 0} trailers</div>
+                            </div>
+                        </div>
+                        <div class="font-display text-lg font-bold text-[#073B21] pl-2">
+                            ${entry.score} <span class="text-[10px] font-sans text-[#073B21]/60 font-bold">pts</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAllTimeModal() {
+            const listEl = document.getElementById('allTimeModalList');
+            const sorted = [...allTimeHighscores]
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 10);
+
+            const medals = ['🥇', '🥈', '🥉', '4.', '5.', '6.', '7.', '8.', '9.', '10.'];
+
+            listEl.innerHTML = sorted.map((entry, i) => {
+                const isMe = playerProfile.name && entry.name.toLowerCase() === playerProfile.name.toLowerCase();
+                const isTop3 = i < 3;
+                return `
+                    <div class="flex items-center justify-between px-4 py-3 rounded-2xl border ${isTop3 ? 'bg-[#E8F2EC] border-[#073B21]/25' : 'bg-[#F4F8F5] border-[#073B21]/10'} ${isMe ? 'ring-2 ring-[#073B21]' : ''}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 text-center font-extrabold ${isTop3 ? 'text-xl' : 'text-sm text-[#073B21]/60'}">${medals[i]}</span>
+                            <div class="truncate">
+                                <div class="font-extrabold text-sm sm:text-base text-[#073B21] truncate flex items-center gap-1.5">
+                                    <span>${escapeHtml(entry.name)}</span>
+                                    ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#073B21] text-white font-bold">YOU</span>' : ''}
+                                </div>
+                                <div class="text-[11px] font-semibold text-[#073B21]/65">
+                                    ${entry.trailers || 0} trailers • ${escapeHtml(entry.date || 'All-Time')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="font-display text-xl font-bold text-[#073B21] pl-2">
+                            ${entry.score} <span class="text-xs font-sans text-[#073B21]/60 font-bold">pts</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLobby() {
+            const lobbyListEl = document.getElementById('lobbyPlayersList');
+            const lobbyCountEl = document.getElementById('lobbyCount');
+            const liveDriversEl = document.getElementById('liveDriversList');
+            const activeDriversCountEl = document.getElementById('activeDriversCount');
+
+            const displayPlayers = lobbyPlayers.length > 0 ? lobbyPlayers : (playerProfile.name ? [playerProfile] : []);
+            lobbyCountEl.textContent = displayPlayers.length;
+
+            lobbyListEl.innerHTML = displayPlayers.map(p => {
+                const isPlaying = p.status === 'playing';
+                return `
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#073B21]/20 text-xs font-bold text-[#073B21] shadow-xs">
+                        <span class="w-2 h-2 rounded-full ${isPlaying ? 'bg-amber-500 animate-ping' : 'bg-emerald-600'}"></span>
+                        <span>${escapeHtml(p.name)}</span>
+                        <span class="text-[10px] font-semibold text-[#073B21]/60">${isPlaying ? '(Driving)' : '(Ready)'}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const driving = displayPlayers.filter(p => p.status === 'playing');
+            activeDriversCountEl.textContent = `${driving.length} active`;
+
+            if (driving.length === 0) {
+                liveDriversEl.innerHTML = `<p class="text-xs text-[#073B21]/50 italic">No trucks on the road yet...</p>`;
+            } else {
+                liveDriversEl.innerHTML = driving.map(d => `
+                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F4F8F5] border border-[#073B21]/10 text-xs">
+                        <span class="font-bold text-[#073B21] flex items-center gap-1.5">
+                            <span>🚛</span> ${escapeHtml(d.name)}
+                        </span>
+                        <span class="font-display font-bold text-[#0E5632]">${d.currentScore || 0} pts</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        // =========================================================================
+        // 5. GAME ENGINE: VIDAR LJUNG SEMI-TRUCK SNAKE
+        // =========================================================================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const GRID_SIZE = 20;
+
+        const CARGO_TYPES = [
+            { id: 'fuel', name: 'Fuel Pump', emoji: '⛽', points: 10, ringColor: '#FB7185', glowColor: 'rgba(244, 63, 94, 0.36)' },
+            { id: 'siren', name: 'Turbo Siren', emoji: '🚨', points: 15, ringColor: '#60A5FA', glowColor: 'rgba(59, 130, 246, 0.36)' },
+            { id: 'light', name: 'Traffic Light', emoji: '🚦', points: 20, ringColor: '#FBBF24', glowColor: 'rgba(245, 158, 11, 0.38)' },
+            { id: 'barrier', name: 'Road Barrier', emoji: '🚧', points: 15, ringColor: '#FB923C', glowColor: 'rgba(249, 115, 22, 0.38)' },
+            { id: 'battery', name: 'Power Cell', emoji: '🔋', points: 20, ringColor: '#34D399', glowColor: 'rgba(16, 185, 129, 0.38)' }
+        ];
+
+        let gameState = {
+            status: 'idle', // 'idle' | 'countdown' | 'playing' | 'paused_grammar' | 'gameover'
+            truck: [],
+            direction: { x: 1, y: 0 },
+            nextDirection: { x: 1, y: 0 },
+            cargo: null,
+            score: 0,
+            itemsCollected: 0,
+            grammarAsked: 0,
+            grammarCorrect: 0,
+            speedMs: 145,
+            lastTick: 0,
+            animFrameId: null,
+            countdownTimerId: null
+        };
+
+        let activeQuestion = null;
+        let questionAnswered = false;
+
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            if (!container) return;
+            const size = container.clientWidth - 20;
+            if (size > 0) {
+                canvas.width = size;
+                canvas.height = size;
+            }
+            drawGame();
+        }
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('gameView').classList.contains('hidden')) {
+                resizeCanvas();
+            }
+        });
+
+        function spawnCargo() {
+            const freeCells = [];
+            for (let x = 0; x < GRID_SIZE; x++) {
+                for (let y = 0; y < GRID_SIZE; y++) {
+                    const occupied = gameState.truck.some(seg => seg.x === x && seg.y === y);
+                    if (!occupied) {
+                        freeCells.push({ x, y });
+                    }
+                }
+            }
+            if (freeCells.length === 0) return;
+
+            const chosenCell = freeCells[Math.floor(Math.random() * freeCells.length)];
+            const chosenCargo = CARGO_TYPES[Math.floor(Math.random() * CARGO_TYPES.length)];
+
+            gameState.cargo = {
+                x: chosenCell.x,
+                y: chosenCell.y,
+                ...chosenCargo
+            };
+        }
+
+        function startCountdown(labelText = 'Get Ready!') {
+            if (gameState.countdownTimerId) {
+                clearInterval(gameState.countdownTimerId);
+                gameState.countdownTimerId = null;
+            }
+
+            gameState.status = 'countdown';
+            const overlay = document.getElementById('countdownOverlay');
+            const labelEl = document.getElementById('countdownLabel');
+            const numEl = document.getElementById('countdownNumber');
+
+            labelEl.textContent = labelText;
+            overlay.classList.remove('hidden');
+
+            let count = 3;
+            numEl.textContent = `${count}...`;
+            numEl.style.transform = 'scale(1.15)';
+            setTimeout(() => { numEl.style.transform = 'scale(1)'; }, 150);
+            drawGame();
+
+            if (!gameState.animFrameId) {
+                gameState.animFrameId = requestAnimationFrame(gameLoop);
+            }
+
+            gameState.countdownTimerId = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    numEl.textContent = `${count}...`;
+                    numEl.style.transform = 'scale(1.18)';
+                    setTimeout(() => { numEl.style.transform = 'scale(1)'; }, 150);
+                } else {
+                    clearInterval(gameState.countdownTimerId);
+                    gameState.countdownTimerId = null;
+                    overlay.classList.add('hidden');
+                    gameState.status = 'playing';
+                    gameState.lastTick = performance.now();
+                }
+            }, 800);
+        }
+
+        function startNewGame() {
+            document.getElementById('lobbyView').classList.add('hidden');
+            document.getElementById('gameOverModal').classList.add('hidden');
+            document.getElementById('grammarModal').classList.add('hidden');
+            document.getElementById('gameView').classList.remove('hidden');
+
+            resizeCanvas();
+
+            const mid = Math.floor(GRID_SIZE / 2);
+            gameState.truck = [
+                { x: mid, y: mid },
+                { x: mid - 1, y: mid }
+            ];
+            gameState.direction = { x: 1, y: 0 };
+            gameState.nextDirection = { x: 1, y: 0 };
+            gameState.score = 0;
+            gameState.itemsCollected = 0;
+            gameState.grammarAsked = 0;
+            gameState.grammarCorrect = 0;
+            gameState.speedMs = 145;
+
+            spawnCargo();
+            updateHUD();
+
+            playerProfile.status = 'playing';
+            playerProfile.currentScore = 0;
+            syncPlayerPresence();
+
+            startCountdown('Get Ready!');
+        }
+
+        function gameLoop(timestamp) {
+            if (gameState.status === 'playing') {
+                if (timestamp - gameState.lastTick >= gameState.speedMs) {
+                    gameState.lastTick = timestamp;
+                    updateGameStep();
+                }
+            }
+            if (gameState.status !== 'idle') {
+                drawGame();
+            }
+            gameState.animFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        function updateGameStep() {
+            gameState.direction = { ...gameState.nextDirection };
+            const head = gameState.truck[0];
+            const newHead = {
+                x: head.x + gameState.direction.x,
+                y: head.y + gameState.direction.y
+            };
+
+            // 1. Check square arena wall collision
+            if (newHead.x < 0 || newHead.x >= GRID_SIZE || newHead.y < 0 || newHead.y >= GRID_SIZE) {
+                triggerGameOver("Your semi-truck crashed into the outer arena wall!");
+                return;
+            }
+
+            // 2. Check collision with attached trailers
+            const hitSelf = gameState.truck.some((seg, index) => index > 0 && seg.x === newHead.x && seg.y === newHead.y);
+            if (hitSelf) {
+                triggerGameOver("Your semi-truck jackknifed into its own trailer!");
+                return;
+            }
+
+            gameState.truck.unshift(newHead);
+
+            // 3. Collect vehicle emoji item
+            if (gameState.cargo && newHead.x === gameState.cargo.x && newHead.y === gameState.cargo.y) {
+                gameState.score += gameState.cargo.points;
+                gameState.itemsCollected += 1;
+                gameState.speedMs = Math.max(85, 145 - gameState.itemsCollected * 2);
+
+                playerProfile.currentScore = gameState.score;
+                syncPlayerPresence();
+                updateHUD();
+                spawnCargo();
+
+                // Every 7th item collected -> English grammar challenge!
+                if (gameState.itemsCollected % 7 === 0) {
+                    triggerGrammarChallenge();
+                }
+            } else {
+                gameState.truck.pop();
+            }
+        }
+
+        // =========================================================================
+        // 6. ENGLISH GRAMMAR CHALLENGE (EVERY 7TH PICKUP)
+        // =========================================================================
+        function triggerGrammarChallenge() {
+            gameState.status = 'paused_grammar';
+            gameState.grammarAsked += 1;
+            questionAnswered = false;
+            activeQuestion = getNextGrammarQuestion();
+
+            document.getElementById('grammarCategoryBadge').textContent = activeQuestion.category;
+            document.getElementById('grammarQuestionText').textContent = activeQuestion.question;
+
+            const feedbackBox = document.getElementById('grammarFeedbackBox');
+            const continueBtn = document.getElementById('continueAfterGrammarBtn');
+            feedbackBox.classList.add('hidden');
+            continueBtn.classList.add('hidden');
+
+            const optionsContainer = document.getElementById('grammarOptionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const indexedOptions = activeQuestion.options.map((text, idx) => ({
+                text,
+                isCorrect: idx === activeQuestion.correctIndex
+            }));
+            for (let i = indexedOptions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            indexedOptions.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "w-full text-left px-4 py-3.5 rounded-2xl bg-[#F4F8F5] hover:bg-[#E8F2EC] border-2 border-[#073B21]/15 hover:border-[#073B21] text-[#073B21] font-bold text-sm sm:text-base transition flex items-center gap-3 cursor-pointer";
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-[#073B21] text-white flex items-center justify-center text-xs font-extrabold shrink-0">${letters[i]}</span>
+                    <span>${escapeHtml(opt.text)}</span>
+                `;
+                btn.addEventListener('click', () => handleGrammarAnswer(btn, opt.isCorrect, optionsContainer));
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('grammarModal').classList.remove('hidden');
+        }
+
+        function handleGrammarAnswer(selectedBtn, isCorrect, container) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const allBtns = container.querySelectorAll('button');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:bg-[#E8F2EC]', 'hover:border-[#073B21]', 'cursor-pointer');
+                b.classList.add('opacity-70');
+            });
+
+            selectedBtn.classList.remove('opacity-70', 'bg-[#F4F8F5]', 'border-[#073B21]/15');
+
+            const feedbackBox = document.getElementById('grammarFeedbackBox');
+            const feedbackTitle = document.getElementById('grammarFeedbackTitle');
+            const feedbackExp = document.getElementById('grammarFeedbackExplanation');
+            const continueBtn = document.getElementById('continueAfterGrammarBtn');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-500', 'bg-rose-50', 'border-rose-500');
+
+            if (isCorrect) {
+                selectedBtn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+                gameState.score += 50;
+                gameState.grammarCorrect += 1;
+                playerProfile.currentScore = gameState.score;
+                syncPlayerPresence();
+                updateHUD();
+
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-500');
+                feedbackTitle.className = "font-extrabold text-sm mb-1 text-emerald-800";
+                feedbackTitle.textContent = "✅ Spot on! +50 Bonus Points!";
+                feedbackExp.className = "text-xs font-semibold text-emerald-900 leading-relaxed";
+                feedbackExp.textContent = activeQuestion.explanation;
+            } else {
+                selectedBtn.classList.add('bg-rose-100', 'border-rose-600', 'text-rose-950');
+
+                const correctText = activeQuestion.options[activeQuestion.correctIndex];
+                allBtns.forEach(b => {
+                    if (b.textContent.includes(correctText)) {
+                        b.classList.remove('opacity-70', 'bg-[#F4F8F5]');
+                        b.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+                    }
+                });
+
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-500');
+                feedbackTitle.className = "font-extrabold text-sm mb-1 text-rose-800";
+                feedbackTitle.textContent = "❌ Not quite right! Check the grammar rule:";
+                feedbackExp.className = "text-xs font-semibold text-rose-900 leading-relaxed";
+                feedbackExp.textContent = activeQuestion.explanation;
+            }
+
+            continueBtn.classList.remove('hidden');
+        }
+
+        document.getElementById('continueAfterGrammarBtn').addEventListener('click', () => {
+            document.getElementById('grammarModal').classList.add('hidden');
+            startCountdown('Resuming in...');
+        });
+
+        // =========================================================================
+        // 7. GAME OVER & HUD UPDATES
+        // =========================================================================
+        function triggerGameOver(reasonText) {
+            if (gameState.countdownTimerId) {
+                clearInterval(gameState.countdownTimerId);
+                gameState.countdownTimerId = null;
+            }
+            gameState.status = 'gameover';
+
+            const trailerCount = Math.max(0, gameState.truck.length - 1);
+            document.getElementById('gameOverReason').textContent = reasonText;
+            document.getElementById('finalScoreDisplay').textContent = gameState.score;
+            document.getElementById('finalTrailersDisplay').textContent = trailerCount;
+            document.getElementById('finalGrammarDisplay').textContent = `${gameState.grammarCorrect}/${gameState.grammarAsked}`;
+
+            document.getElementById('gameOverModal').classList.remove('hidden');
+
+            playerProfile.status = 'lobby';
+            playerProfile.currentScore = 0;
+            syncPlayerPresence();
+            submitHighscore(gameState.score, trailerCount);
+        }
+
+        function updateHUD() {
+            document.getElementById('hudPlayerName').textContent = playerProfile.name || 'Driver';
+            document.getElementById('hudTrailers').textContent = Math.max(0, gameState.truck.length - 1);
+            document.getElementById('hudScore').textContent = gameState.score;
+
+            const mod = gameState.itemsCollected % 7;
+            document.getElementById('grammarProgressText').textContent = `${mod} / 7`;
+            const dots = document.getElementById('grammarProgressDots').children;
+            for (let i = 0; i < 7; i++) {
+                if (i < mod) {
+                    dots[i].className = "w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#073B21] border border-[#073B21] shadow-sm transition-all scale-110";
+                } else {
+                    dots[i].className = "w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E8F2EC] border border-[#073B21]/30 transition-all";
+                }
+            }
+        }
+
+        // =========================================================================
+        // 8. CANVAS RENDERING (VIDAR LJUNG SEMI-TRUCK & COLORFUL EMOJIS)
+        // =========================================================================
+        function drawGame() {
+            const size = canvas.width;
+            if (!size) return;
+            const cellSize = size / GRID_SIZE;
+
+            // 1. Dark botanical asphalt road grid
+            ctx.fillStyle = '#12261B';
+            ctx.fillRect(0, 0, size, size);
+
+            for (let x = 0; x < GRID_SIZE; x++) {
+                for (let y = 0; y < GRID_SIZE; y++) {
+                    if ((x + y) % 2 === 0) {
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+                        ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+                    }
+                }
+            }
+
+            // Road lane markings
+            ctx.strokeStyle = 'rgba(167, 215, 190, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 6]);
+            for (let i = 1; i < GRID_SIZE; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * cellSize, 0);
+                ctx.lineTo(i * cellSize, size);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(0, i * cellSize);
+                ctx.lineTo(size, i * cellSize);
+                ctx.stroke();
+            }
+            ctx.setLineDash([]);
+
+            // 2. Render the colorful collectible road emoji inside a vibrant glowing badge
+            if (gameState.cargo) {
+                const cx = (gameState.cargo.x + 0.5) * cellSize;
+                const cy = (gameState.cargo.y + 0.5) * cellSize;
+
+                const pulse = Math.sin(performance.now() / 160) * 2.5;
+                ctx.fillStyle = gameState.cargo.glowColor || 'rgba(251, 191, 36, 0.35)';
+                ctx.beginPath();
+                ctx.arc(cx, cy, cellSize * 0.47 + pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                ctx.beginPath();
+                ctx.arc(cx, cy, cellSize * 0.41, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = gameState.cargo.ringColor || '#FBBF24';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(cx, cy, cellSize * 0.41, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.font = `${Math.floor(cellSize * 0.66)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(gameState.cargo.emoji, cx, cy + 1);
+            }
+
+            // 3. Draw the Vidar Ljung Semi-Truck
+            for (let i = gameState.truck.length - 1; i >= 0; i--) {
+                const seg = gameState.truck[i];
+                const x = seg.x * cellSize;
+                const y = seg.y * cellSize;
+
+                if (i === 0) {
+                    drawTruckCab(x, y, cellSize, gameState.direction);
+                } else {
+                    const prev = gameState.truck[i - 1];
+                    drawTrailerSegment(x, y, cellSize, i, seg, prev);
+                }
+            }
+        }
+
+        function drawTrailerSegment(x, y, cellSize, index, curr, prev) {
+            const pad = cellSize * 0.11;
+
+            const midX = x + cellSize / 2;
+            const midY = y + cellSize / 2;
+            const prevMidX = (prev.x + 0.5) * cellSize;
+            const prevMidY = (prev.y + 0.5) * cellSize;
+            ctx.lineWidth = Math.max(3, cellSize * 0.15);
+            ctx.strokeStyle = '#8BB59E';
+            ctx.beginPath();
+            ctx.moveTo(midX, midY);
+            ctx.lineTo(prevMidX, prevMidY);
+            ctx.stroke();
+
+            ctx.fillStyle = '#04120B';
+            const wheelR = cellSize * 0.11;
+            ctx.beginPath();
+            ctx.arc(x + pad, y + cellSize * 0.3, wheelR, 0, Math.PI * 2);
+            ctx.arc(x + cellSize - pad, y + cellSize * 0.3, wheelR, 0, Math.PI * 2);
+            ctx.arc(x + pad, y + cellSize * 0.7, wheelR, 0, Math.PI * 2);
+            ctx.arc(x + cellSize - pad, y + cellSize * 0.7, wheelR, 0, Math.PI * 2);
+            ctx.fill();
+
+            const isAlt = index % 2 === 0;
+            ctx.fillStyle = isAlt ? '#E8F2EC' : '#65A382';
+            roundRect(ctx, x + pad, y + pad, cellSize - pad * 2, cellSize - pad * 2, cellSize * 0.18);
+            ctx.fill();
+
+            ctx.strokeStyle = '#073B21';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = isAlt ? '#073B21' : '#FAFBF9';
+            ctx.beginPath();
+            ctx.arc(x + cellSize / 2, y + cellSize / 2, cellSize * 0.11, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawTruckCab(x, y, cellSize, dir) {
+            ctx.save();
+            ctx.translate(x + cellSize / 2, y + cellSize / 2);
+
+            let angle = 0;
+            if (dir.x === 1) angle = 0;
+            else if (dir.x === -1) angle = Math.PI;
+            else if (dir.y === 1) angle = Math.PI / 2;
+            else if (dir.y === -1) angle = -Math.PI / 2;
+            ctx.rotate(angle);
+
+            const half = cellSize / 2;
+            const pad = cellSize * 0.08;
+
+            ctx.fillStyle = '#04120B';
+            ctx.fillRect(-half + pad * 2, -half + 1, cellSize * 0.28, cellSize * 0.14);
+            ctx.fillRect(-half + pad * 2, half - cellSize * 0.14 - 1, cellSize * 0.28, cellSize * 0.14);
+
+            ctx.fillStyle = '#073B21';
+            roundRect(ctx, -half + pad, -half + pad * 1.4, cellSize - pad * 2, cellSize - pad * 2.8, cellSize * 0.2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#E8F2EC';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            ctx.fillStyle = '#CFE6D9';
+            roundRect(ctx, half * 0.15, -half + pad * 2.4, cellSize * 0.22, cellSize - pad * 4.8, 3);
+            ctx.fill();
+
+            ctx.fillStyle = '#FEF08A';
+            ctx.beginPath();
+            ctx.arc(half - pad, -half * 0.45, cellSize * 0.08, 0, Math.PI * 2);
+            ctx.arc(half - pad, half * 0.45, cellSize * 0.08, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function roundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        // =========================================================================
+        // 9. CONTROLS (KEYBOARD, SWIPE & TOUCH BUTTONS)
+        // =========================================================================
+        function changeDirection(newDir) {
+            if (gameState.status !== 'playing' && gameState.status !== 'countdown') return;
+
+            if (newDir === 'UP' && gameState.direction.y !== 1) {
+                gameState.nextDirection = { x: 0, y: -1 };
+            } else if (newDir === 'DOWN' && gameState.direction.y !== -1) {
+                gameState.nextDirection = { x: 0, y: 1 };
+            } else if (newDir === 'LEFT' && gameState.direction.x !== 1) {
+                gameState.nextDirection = { x: -1, y: 0 };
+            } else if (newDir === 'RIGHT' && gameState.direction.x !== -1) {
+                gameState.nextDirection = { x: 1, y: 0 };
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key) && gameState.status === 'playing') {
+                e.preventDefault();
+            }
+            const key = e.key.toLowerCase();
+            if (key === 'arrowup' || key === 'w') changeDirection('UP');
+            else if (key === 'arrowdown' || key === 's') changeDirection('DOWN');
+            else if (key === 'arrowleft' || key === 'a') changeDirection('LEFT');
+            else if (key === 'arrowright' || key === 'd') changeDirection('RIGHT');
+        });
+
+        document.querySelectorAll('.touch-dir-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                changeDirection(btn.getAttribute('data-dir'));
+            });
+        });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', (e) => {
+            if (e.changedTouches.length > 0) {
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 25 || Math.abs(dy) > 25) {
+                    if (Math.abs(dx) > Math.abs(dy)) {
+                        changeDirection(dx > 0 ? 'RIGHT' : 'LEFT');
+                    } else {
+                        changeDirection(dy > 0 ? 'DOWN' : 'UP');
+                    }
+                }
+            }
+        }, { passive: true });
+
+        // =========================================================================
+        // 10. LOBBY, TABS & MODAL INTERACTIONS
+        // =========================================================================
+        const nameInput = document.getElementById('playerNameInput');
+        const joinBtn = document.getElementById('joinLobbyBtn');
+        const nameErr = document.getElementById('nameErrorMsg');
+
+        function handleJoinLobby() {
+            const rawName = nameInput.value.trim();
+            if (rawName.length < 2) {
+                nameErr.classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+            nameErr.classList.add('hidden');
+            playerProfile.name = rawName;
+            playerProfile.status = 'lobby';
+
+            document.getElementById('currentPlayerDisplay').textContent = rawName;
+            document.getElementById('joinFormContainer').classList.add('hidden');
+            document.getElementById('activeLobbyBox').classList.remove('hidden');
+
+            syncPlayerPresence();
+            renderHighscores();
+            renderAllTimeModal();
+        }
+
+        joinBtn.addEventListener('click', handleJoinLobby);
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleJoinLobby();
+        });
+
+        document.getElementById('startGameBtn').addEventListener('click', startNewGame);
+        document.getElementById('playAgainBtn').addEventListener('click', startNewGame);
+
+        function returnToLobby() {
+            if (gameState.countdownTimerId) {
+                clearInterval(gameState.countdownTimerId);
+                gameState.countdownTimerId = null;
+            }
+            gameState.status = 'idle';
+            document.getElementById('gameView').classList.add('hidden');
+            document.getElementById('gameOverModal').classList.add('hidden');
+            document.getElementById('grammarModal').classList.add('hidden');
+            document.getElementById('countdownOverlay').classList.add('hidden');
+            document.getElementById('lobbyView').classList.remove('hidden');
+
+            playerProfile.status = 'lobby';
+            playerProfile.currentScore = 0;
+            syncPlayerPresence();
+        }
+
+        document.getElementById('backToLobbyBtn').addEventListener('click', returnToLobby);
+        document.getElementById('gameOverLobbyBtn').addEventListener('click', returnToLobby);
+
+        // Sidebar tabs: Today's Live vs All-Time Top
+        document.getElementById('tabTodayBtn').addEventListener('click', () => {
+            currentSidebarTab = 'today';
+            renderHighscores();
+        });
+
+        document.getElementById('tabAllTimeBtn').addEventListener('click', () => {
+            currentSidebarTab = 'alltime';
+            renderHighscores();
+        });
+
+        // All-Time Highscore Modal from Start Screen
+        const allTimeModal = document.getElementById('allTimeModal');
+        document.getElementById('openAllTimeModalBtn').addEventListener('click', () => {
+            renderAllTimeModal();
+            allTimeModal.classList.remove('hidden');
+        });
+        document.getElementById('closeAllTimeModalBtn').addEventListener('click', () => {
+            allTimeModal.classList.add('hidden');
+        });
+        document.getElementById('closeAllTimeModalBtn2').addEventListener('click', () => {
+            allTimeModal.classList.add('hidden');
+        });
+
+        // Initial render on load
+        renderHighscores();
+        renderAllTimeModal();
+    </script>
+</body>
+</html>
