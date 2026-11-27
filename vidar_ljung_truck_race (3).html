@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidar Ljung – English Grammar Truck Race</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F7F5;
+            color: #073B21;
+        }
+        canvas {
+            display: block;
+            touch-action: none;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .animate-pulse-slow {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#073B21] selection:text-white">
+
+    <!-- TOP HEADER WITH VIDAR LJUNG LOGO & LIVE SYNC BADGE -->
+    <header class="w-full bg-white border-b border-[#073B21]/10 px-4 sm:px-8 py-3 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <!-- Vidar Ljung Custom Vector Logo -->
+            <div class="flex items-center gap-3.5">
+                <svg class="h-11 sm:h-12 w-auto shrink-0" viewBox="0 0 280 95" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vidar Ljung Logo">
+                    <!-- Botanical Heather / Ljung Twig -->
+                    <path d="M28 84V34" stroke="#073B21" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M28 38C22 25 14 14 17 8C20 3 29 12 31 28C32 33 30 37 28 38Z" stroke="#073B21" stroke-width="3.6" stroke-linejoin="round"/>
+                    <path d="M28 52C18 46 8 39 9 33C10 27 21 32 27 44C28 47 28 50 28 52Z" stroke="#073B21" stroke-width="3.6" stroke-linejoin="round"/>
+                    <path d="M29 45C36 33 45 23 49 27C53 31 44 42 33 47C31 48 29 47 29 45Z" stroke="#073B21" stroke-width="3.6" stroke-linejoin="round"/>
+                    <!-- VIDAR -->
+                    <text x="64" y="42" fill="#073B21" font-family="Inter, sans-serif" font-weight="800" font-size="38" letter-spacing="2">VIDAR</text>
+                    <!-- LJUNG -->
+                    <text x="64" y="75" fill="#073B21" font-family="Inter, sans-serif" font-weight="800" font-size="38" letter-spacing="2">LJUNG</text>
+                    <!-- Byline -->
+                    <text x="66" y="90" fill="#073B21" font-family="Inter, sans-serif" font-weight="600" font-size="7.5" letter-spacing="1.6">DEN LILLA SKOLAN MED DET STORA HJÄRTAT</text>
+                </svg>
+                <div class="hidden md:block h-8 w-px bg-[#073B21]/15"></div>
+                <div class="hidden md:block">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#073B21]/60 block">English Grammar Challenge</span>
+                    <span class="text-sm font-black text-[#073B21]">Semi-Truck Hauler Race</span>
+                </div>
+            </div>
+
+            <!-- Connection Status Badge -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="syncBadge" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8F2EC] border border-[#073B21]/15 text-xs font-bold text-[#073B21]">
+                    <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span id="syncText">Connecting Live...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN GAME ARENA & SIDEBAR -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT / CENTER: GAME STAGE (7 cols on lg) -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+            <!-- Top Live HUD Bar -->
+            <div class="w-full max-w-[540px] bg-white rounded-2xl border border-[#073B21]/15 p-3 mb-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="bg-[#E8F2EC] px-3 py-1.5 rounded-xl">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#073B21]/70 block">Score</span>
+                        <span id="hudScore" class="text-lg font-black text-[#073B21]">0</span>
+                    </div>
+                    <div class="bg-[#E8F2EC] px-3 py-1.5 rounded-xl">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#073B21]/70 block">Trailers</span>
+                        <span id="hudTrailers" class="text-lg font-black text-[#073B21]">2</span>
+                    </div>
+                </div>
+
+                <!-- 7-Cargo Progress Toward Next English Grammar Checkpoint -->
+                <div class="bg-slate-50 border border-[#073B21]/10 px-3.5 py-1.5 rounded-xl flex flex-col items-end">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#073B21]/70">Grammar Check</span>
+                        <span id="grammarCountText" class="text-xs font-black text-[#073B21]">0 / 7</span>
+                    </div>
+                    <div id="grammarDots" class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#073B21]/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#073B21]/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#073B21]/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#073B21]/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#073B21]/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#073B21]/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#073B21]/20"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Square Truck Arena Container -->
+            <div class="relative w-full max-w-[540px] aspect-square bg-white rounded-3xl border-4 border-[#073B21] shadow-xl overflow-hidden">
+                <canvas id="gameCanvas" class="w-full h-full"></canvas>
+
+                <!-- START / LOBBY OVERLAY -->
+                <div id="startOverlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center p-5 sm:p-7 text-center z-10 overflow-y-auto">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F2EC] text-[#073B21] text-xs font-extrabold uppercase tracking-wider mb-2">
+                        🚛 Driver Check-In & Lobby
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-black text-[#073B21] tracking-tight mb-1">
+                        English Grammar Truck Race
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-600 max-w-md mb-4">
+                        Drive your semi-truck, collect colorful road cargo to grow longer, and pass an <strong>English grammar checkpoint every 7th pickup</strong>!
+                    </p>
+
+                    <!-- Colorful Cargo Legend (Matches exact emojis on the board) -->
+                    <div class="w-full max-w-md bg-[#F4F7F5] border border-[#073B21]/15 rounded-2xl p-3 mb-4">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#073B21]/70 mb-2">
+                            Collect These Road Items (+15 pts each)
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-[#073B21]">
+                            <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-red-300 shadow-xs">⛽ Fuel</span>
+                            <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-orange-300 shadow-xs">🚨 Siren</span>
+                            <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-amber-300 shadow-xs">🚦 Signal</span>
+                            <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-sky-300 shadow-xs">🚧 Barrier</span>
+                            <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-emerald-300 shadow-xs">🔋 Battery</span>
+                        </div>
+                    </div>
+
+                    <!-- Driver Name Form -->
+                    <form id="startForm" class="w-full max-w-sm flex flex-col gap-2.5 mb-3">
+                        <input
+                            type="text"
+                            id="playerNameInput"
+                            maxlength="20"
+                            placeholder="Enter your name to join lobby..."
+                            class="w-full px-4 py-3 rounded-xl border-2 border-[#073B21]/25 focus:border-[#073B21] focus:outline-none text-sm font-bold text-[#073B21] bg-white text-center shadow-xs"
+                            required
+                        />
+                        <button
+                            type="submit"
+                            id="startGameBtn"
+                            class="w-full py-3.5 px-6 rounded-xl bg-[#073B21] hover:bg-[#0B522F] active:scale-[0.99] text-white font-black text-base shadow-lg transition-all cursor-pointer"
+                        >
+                            Start Driving 🚛💨
+                        </button>
+                    </form>
+
+                    <!-- Eternal All-Time Hall of Fame Button -->
+                    <button
+                        type="button"
+                        onclick="openAllTimeModal()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs transition-all cursor-pointer"
+                    >
+                        <span>🏆</span>
+                        <span>View All-Time Top Highscore</span>
+                    </button>
+                </div>
+
+                <!-- GAME OVER OVERLAY -->
+                <div id="gameOverOverlay" class="hidden absolute inset-0 bg-[#073B21] bg-opacity-95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center text-white z-20">
+                    <div class="bg-[#052917] border-2 border-emerald-400/30 rounded-3xl p-6 max-w-sm w-full shadow-2xl flex flex-col items-center">
+                        <div class="text-4xl mb-2">🛑</div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-1">End of the Road!</h2>
+                        <p class="text-xs sm:text-sm text-emerald-100 mb-5">Your score has been posted to the live classroom leaderboard.</p>
+
+                        <div class="grid grid-cols-2 gap-3 w-full mb-6">
+                            <div class="bg-[#0B4D2C] border border-emerald-300/30 rounded-2xl p-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200 block">Final Score</span>
+                                <span id="finalScoreDisplay" class="text-2xl font-black text-white">0</span>
+                            </div>
+                            <div class="bg-[#0B4D2C] border border-emerald-300/30 rounded-2xl p-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200 block">Trailers Pulled</span>
+                                <span id="finalTrailersDisplay" class="text-2xl font-black text-white">0</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5 w-full">
+                            <button
+                                type="button"
+                                id="playAgainBtn"
+                                class="flex-1 py-3 px-5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#073B21] font-black text-sm shadow-lg transition-all cursor-pointer"
+                            >
+                                Drive Again 🔄
+                            </button>
+                            <button
+                                type="button"
+                                onclick="openAllTimeModal()"
+                                class="py-3 px-4 rounded-xl bg-[#0B4D2C] hover:bg-[#11633A] text-white font-bold text-sm border border-emerald-300/40 transition-all cursor-pointer"
+                            >
+                                🏆 Hall of Fame
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile / Touch D-Pad Controls -->
+            <div class="mt-4 grid grid-cols-3 gap-2 w-44 sm:hidden select-none">
+                <div></div>
+                <button type="button" data-dir="up" class="p-3.5 rounded-xl bg-white border-2 border-[#073B21]/20 active:bg-[#073B21] active:text-white font-black text-lg shadow-xs">▲</button>
+                <div></div>
+                <button type="button" data-dir="left" class="p-3.5 rounded-xl bg-white border-2 border-[#073B21]/20 active:bg-[#073B21] active:text-white font-black text-lg shadow-xs">◀</button>
+                <button type="button" data-dir="down" class="p-3.5 rounded-xl bg-white border-2 border-[#073B21]/20 active:bg-[#073B21] active:text-white font-black text-lg shadow-xs">▼</button>
+                <button type="button" data-dir="right" class="p-3.5 rounded-xl bg-white border-2 border-[#073B21]/20 active:bg-[#073B21] active:text-white font-black text-lg shadow-xs">▶</button>
+            </div>
+            <p class="hidden sm:block text-xs text-slate-500 mt-2.5 font-medium">
+                Use <strong>Arrow Keys</strong> or <strong>W A S D</strong> to steer your semi-truck.
+            </p>
+        </div>
+
+        <!-- RIGHT SIDEBAR: SHARED TOP 5 HIGHSCORE & CLASSROOM LOBBY (5 cols on lg) -->
+        <aside class="lg:col-span-5 flex flex-col gap-5">
+            <!-- Top 5 Highscore Card -->
+            <div class="bg-white rounded-3xl border border-[#073B21]/15 p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">🏆</span>
+                        <div>
+                            <h2 class="text-base font-black text-[#073B21] leading-tight">Top 5 Highscore</h2>
+                            <p class="text-[11px] text-slate-500">Shared live across all student computers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today vs All-Time Switcher -->
+                <div class="flex p-1 bg-[#F4F7F5] rounded-xl border border-[#073B21]/10 mb-3.5">
+                    <button type="button" id="tabToday" onclick="switchLeaderboardTab('today')" class="flex-1 py-1.5 text-xs font-bold rounded-md bg-[#073B21] text-white transition-all shadow-sm cursor-pointer">
+                        Today's Live Top 5
+                    </button>
+                    <button type="button" id="tabAllTime" onclick="switchLeaderboardTab('alltime')" class="flex-1 py-1.5 text-xs font-bold rounded-md text-[#073B21]/70 hover:text-[#073B21] transition-all cursor-pointer">
+                        All-Time Legends
+                    </button>
+                </div>
+
+                <div id="highscoreList" class="flex flex-col gap-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Live Classroom Lobby Card -->
+            <div class="bg-white rounded-3xl border border-[#073B21]/15 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🚚</span>
+                        <h2 class="text-sm font-black text-[#073B21]">Classroom Lobby & On the Road</h2>
+                    </div>
+                    <span id="lobbyCount" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#E8F2EC] text-[#073B21]">
+                        0 online
+                    </span>
+                </div>
+                <div id="lobbyPlayersList" class="flex flex-col gap-1.5 max-h-52 overflow-y-auto pr-1">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- ENGLISH GRAMMAR CHECKPOINT MODAL (EVERY 7TH PICKUP) -->
+    <div id="grammarModal" class="hidden fixed inset-0 bg-[#073B21]/75 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl border-2 border-[#073B21] max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-[#E8F2EC] text-[#073B21] text-xs font-extrabold uppercase tracking-wider">
+                    🛑 Grammar Weigh Station
+                </span>
+                <span id="grammarCategory" class="text-xs font-bold text-slate-500">
+                    English Grammar
+                </span>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-black text-[#073B21] mb-4" id="grammarQuestionText">
+                Question goes here...
+            </h3>
+
+            <div id="grammarOptions" class="flex flex-col gap-2.5">
+                <!-- Answer buttons injected here -->
+            </div>
+
+            <div id="grammarFeedback" class="hidden mt-4 p-3.5 rounded-xl border text-xs">
+                <!-- Explanation injected here -->
+            </div>
+
+            <button
+                type="button"
+                id="grammarContinueBtn"
+                class="hidden mt-4 w-full py-3.5 px-5 rounded-xl bg-[#073B21] hover:bg-[#0B522F] text-white font-black text-sm shadow-md transition-all cursor-pointer"
+            >
+                Continue Driving (3... 2... 1...) 🚛
+            </button>
+        </div>
+    </div>
+
+    <!-- ETERNAL ALL-TIME HIGHSCORE MODAL -->
+    <div id="allTimeModal" class="hidden fixed inset-0 bg-[#073B21]/75 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl border-2 border-[#073B21] max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🏆</span>
+                    <div>
+                        <h3 class="text-lg font-black text-[#073B21]">All-Time Hall of Fame</h3>
+                        <p class="text-xs text-slate-500">Eternal school records that never reset</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAllTimeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div id="allTimeModalList" class="mt-4 flex flex-col gap-2 max-h-80 overflow-y-auto pr-1">
+                <!-- Populated dynamically -->
+            </div>
+
+            <button type="button" onclick="closeAllTimeModal()" class="mt-5 w-full py-3 rounded-xl bg-[#073B21] hover:bg-[#0B522F] text-white font-bold text-sm cursor-pointer">
+                Back to Race
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER WITH REQUIRED CREDIT IN BOTTOM RIGHT -->
+    <footer class="w-full px-4 sm:px-8 py-3 border-t border-[#073B21]/10 bg-white/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>Vidar Ljung • English Grammar Practice</span>
+        <span class="font-semibold text-[#073B21]/75 sm:ml-auto text-right">
+            made by Emil Larsson - Vidar Ljung Eskilstuna
+        </span>
+    </footer>
+
+    <!-- GAME ENGINE & MULTIPLAYER CLOUD LEADERBOARD LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 1. MULTIPLAYER CLOUD SYNC & LEADERBOARD STATE
+        // =========================================================================
+        // Optional: If hosting on GitHub Pages, paste your own free Firebase web config here
+        // so all student computers share the exact same live leaderboard and lobby!
+        const GITHUB_FIREBASE_CONFIG = null;
+
+        const STORAGE_KEY_ALLTIME = 'vl_truck_alltime_v1';
+        const STORAGE_KEY_DAILY = 'vl_truck_daily_v1';
+
+        function getTodayDateString() {
+            const d = new Date();
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        const DEFAULT_ALLTIME_SCORES = [
+            { id: 'bot-all-1', name: 'Captain Vidar', score: 310, trailers: 14, date: 'All-Time Legend' },
+            { id: 'bot-all-2', name: 'Grammar Grace', score: 255, trailers: 12, date: 'All-Time Legend' },
+            { id: 'bot-all-3', name: 'Diesel Danny', score: 195, trailers: 9, date: 'All-Time Legend' },
+            { id: 'bot-all-4', name: 'Turbo Tessa', score: 150, trailers: 7, date: 'All-Time Legend' },
+            { id: 'bot-all-5', name: 'Hauler Hugo', score: 110, trailers: 5, date: 'All-Time Legend' }
+        ];
+
+        const DEFAULT_DAILY_SCORES = [
+            { id: 'bot-day-1', name: 'Ljung Express', score: 140, trailers: 6, dayKey: getTodayDateString() },
+            { id: 'bot-day-2', name: 'Grammar Scout', score: 105, trailers: 5, dayKey: getTodayDateString() },
+            { id: 'bot-day-3', name: 'Road Runner', score: 75, trailers: 3, dayKey: getTodayDateString() }
+        ];
+
+        function loadLocalAllTime() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_ALLTIME);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return [...DEFAULT_ALLTIME_SCORES];
+        }
+
+        function loadLocalDaily() {
+            const today = getTodayDateString();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_DAILY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.dayKey === today && Array.isArray(parsed.scores)) {
+                        return parsed.scores;
+                    }
+                }
+            } catch (e) {}
+            return [...DEFAULT_DAILY_SCORES];
+        }
+
+        function saveLocalScores() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ALLTIME, JSON.stringify(allTimeHighscores));
+                localStorage.setItem(STORAGE_KEY_DAILY, JSON.stringify({
+                    dayKey: getTodayDateString(),
+                    scores: dailyHighscores
+                }));
+            } catch (e) {}
+        }
+
+        let allTimeHighscores = loadLocalAllTime();
+        let dailyHighscores = loadLocalDaily();
+        let currentSidebarTab = 'today'; // 'today' | 'alltime'
+        let lobbyPlayers = [];
+
+        // Cloud DB references
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let cloudReady = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'vidar-ljung-truck-race';
+
+        let playerProfile = {
+            id: 'player-' + Math.random().toString(36).substring(2, 10),
+            name: '',
+            bestTodayScore: 0,
+            bestAllTimeScore: 0,
+            currentScore: 0,
+            status: 'lobby',
+            updatedAt: Date.now()
+        };
+
+        function updateSyncStatus(isConnected, label) {
+            const dot = document.getElementById('syncDot');
+            const text = document.getElementById('syncText');
+            if (!dot || !text) return;
+            if (isConnected) {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping";
+                text.textContent = label || "Live Multiplayer Sync";
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+                text.textContent = label || "Local Classroom Mode";
+            }
+        }
+
+        async function initMultiplayerSync() {
+            try {
+                let config = null;
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    config = JSON.parse(__firebase_config);
+                } else if (GITHUB_FIREBASE_CONFIG) {
+                    config = GITHUB_FIREBASE_CONFIG;
+                }
+
+                if (!config) {
+                    updateSyncStatus(false, "Local Classroom Mode");
+                    return;
+                }
+
+                const app = initializeApp(config);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (!currentUser) {
+                    updateSyncStatus(false, "Local Classroom Mode");
+                    return;
+                }
+
+                cloudReady = true;
+                updateSyncStatus(true, "Live Class Sync");
+
+                // Listen to shared Daily Scores across all computers
+                const dailyCol = collection(db, 'artifacts', appId, 'public', 'data', 'daily_scores');
+                onSnapshot(dailyCol, (snapshot) => {
+                    const todayStr = getTodayDateString();
+                    const cloudDaily = [];
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        if (data && data.dayKey === todayStr) {
+                            cloudDaily.push({ id: docSnap.id, ...data });
+                        }
+                    });
+                    const merged = [...DEFAULT_DAILY_SCORES];
+                    cloudDaily.forEach(item => {
+                        const idx = merged.findIndex(m => m.id === item.id || m.name.toLowerCase() === item.name.toLowerCase());
+                        if (idx >= 0) {
+                            if (item.score >= merged[idx].score) merged[idx] = item;
+                        } else {
+                            merged.push(item);
+                        }
+                    });
+                    dailyHighscores = merged;
+                    saveLocalScores();
+                    renderHighscores();
+                }, (err) => {
+                    console.warn("Daily sync error:", err);
+                });
+
+                // Listen to shared Eternal All-Time Scores across all computers
+                const allTimeCol = collection(db, 'artifacts', appId, 'public', 'data', 'alltime_scores');
+                onSnapshot(allTimeCol, (snapshot) => {
+                    const cloudAll = [];
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        if (data && typeof data.score === 'number') {
+                            cloudAll.push({ id: docSnap.id, ...data });
+                        }
+                    });
+                    const merged = [...DEFAULT_ALLTIME_SCORES];
+                    cloudAll.forEach(item => {
+                        const idx = merged.findIndex(m => m.id === item.id || m.name.toLowerCase() === item.name.toLowerCase());
+                        if (idx >= 0) {
+                            if (item.score >= merged[idx].score) merged[idx] = item;
+                        } else {
+                            merged.push(item);
+                        }
+                    });
+                    allTimeHighscores = merged;
+                    saveLocalScores();
+                    renderHighscores();
+                    renderAllTimeModal();
+                }, (err) => {
+                    console.warn("All-time sync error:", err);
+                });
+
+                // Listen to active students in the Lobby & On the Road in real time
+                const presenceCol = collection(db, 'artifacts', appId, 'public', 'data', 'lobby_presence');
+                onSnapshot(presenceCol, (snapshot) => {
+                    const now = Date.now();
+                    const activeList = [];
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        if (data && data.name && (now - (data.updatedAt || 0) < 10 * 60 * 1000)) {
+                            activeList.push({ id: docSnap.id, ...data });
+                        }
+                    });
+                    lobbyPlayers = activeList;
+                    renderLobby();
+                }, (err) => {
+                    console.warn("Presence sync error:", err);
+                });
+
+                if (playerProfile.name) {
+                    syncPlayerPresence();
+                }
+
+            } catch (err) {
+                console.warn("Running in local fallback mode:", err);
+                updateSyncStatus(false, "Local Classroom Mode");
+            }
+        }
+
+        // =========================================================================
+        // 2. SCORE SUBMISSION & PRESENCE (SYNCED ACROSS COMPUTERS)
+        // =========================================================================
+        async function syncPlayerPresence() {
+            if (!playerProfile.name) return;
+            playerProfile.updatedAt = Date.now();
+
+            const idx = lobbyPlayers.findIndex(p => p.id === playerProfile.id);
+            if (idx >= 0) {
+                lobbyPlayers[idx] = { ...playerProfile };
+            } else {
+                lobbyPlayers.push({ ...playerProfile });
+            }
+            renderLobby();
+
+            if (cloudReady && currentUser && db) {
+                try {
+                    const presenceRef = doc(db, 'artifacts', appId, 'public', 'data', 'lobby_presence', playerProfile.id);
+                    await setDoc(presenceRef, {
+                        name: playerProfile.name,
+                        currentScore: playerProfile.currentScore || 0,
+                        status: playerProfile.status || 'lobby',
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (e) {
+                    console.warn("Could not update cloud presence:", e);
+                }
+            }
+        }
+
+        setInterval(() => {
+            if (playerProfile.name) {
+                syncPlayerPresence();
+            }
+        }, 25000);
+
+        async function submitHighscore(score, trailers) {
+            if (!playerProfile.name || score <= 0) return;
+
+            const todayStr = getTodayDateString();
+            const safeDocKey = playerProfile.name.trim().toLowerCase().replace(/[^a-z0-9åäö_-]/g, '_').slice(0, 24) + '_' + playerProfile.id.slice(-4);
+
+            // 1. Update Today's Live Highscore
+            let bestDailyForPlayer = score;
+            let bestDailyTrailers = trailers;
+            const dayIdx = dailyHighscores.findIndex(h => h.id === playerProfile.id || h.name.toLowerCase() === playerProfile.name.toLowerCase());
+            if (dayIdx >= 0) {
+                if (score > dailyHighscores[dayIdx].score) {
+                    dailyHighscores[dayIdx].score = score;
+                    dailyHighscores[dayIdx].trailers = trailers;
+                } else {
+                    bestDailyForPlayer = dailyHighscores[dayIdx].score;
+                    bestDailyTrailers = dailyHighscores[dayIdx].trailers;
+                }
+            } else {
+                dailyHighscores.push({
+                    id: playerProfile.id,
+                    name: playerProfile.name,
+                    score: score,
+                    trailers: trailers,
+                    dayKey: todayStr
+                });
+            }
+
+            // 2. Update Eternal All-Time Highscore
+            let bestAllTimeForPlayer = score;
+            let bestAllTimeTrailers = trailers;
+            const allIdx = allTimeHighscores.findIndex(h => h.id === playerProfile.id || h.name.toLowerCase() === playerProfile.name.toLowerCase());
+            if (allIdx >= 0) {
+                if (score > allTimeHighscores[allIdx].score) {
+                    allTimeHighscores[allIdx].score = score;
+                    allTimeHighscores[allIdx].trailers = trailers;
+                    allTimeHighscores[allIdx].date = todayStr;
+                } else {
+                    bestAllTimeForPlayer = allTimeHighscores[allIdx].score;
+                    bestAllTimeTrailers = allTimeHighscores[allIdx].trailers;
+                }
+            } else {
+                allTimeHighscores.push({
+                    id: playerProfile.id,
+                    name: playerProfile.name,
+                    score: score,
+                    trailers: trailers,
+                    date: todayStr
+                });
+            }
+
+            saveLocalScores();
+            renderHighscores();
+            renderAllTimeModal();
+
+            // 3. Push to shared Cloud Database
+            if (cloudReady && currentUser && db) {
+                try {
+                    const dailyRef = doc(db, 'artifacts', appId, 'public', 'data', 'daily_scores', safeDocKey);
+                    await setDoc(dailyRef, {
+                        name: playerProfile.name,
+                        score: bestDailyForPlayer,
+                        trailers: bestDailyTrailers,
+                        dayKey: todayStr,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+
+                    const allTimeRef = doc(db, 'artifacts', appId, 'public', 'data', 'alltime_scores', safeDocKey);
+                    await setDoc(allTimeRef, {
+                        name: playerProfile.name,
+                        score: bestAllTimeForPlayer,
+                        trailers: bestAllTimeTrailers,
+                        date: todayStr,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (e) {
+                    console.warn("Could not save score to cloud:", e);
+                }
+            }
+        }
+
+        // =========================================================================
+        // 3. UI RENDERING (LEADERBOARDS, LOBBY & MODALS)
+        // =========================================================================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderHighscores() {
+            const listEl = document.getElementById('highscoreList');
+            const tabToday = document.getElementById('tabToday');
+            const tabAllTime = document.getElementById('tabAllTime');
+            if (!listEl) return;
+
+            if (tabToday && tabAllTime) {
+                if (currentSidebarTab === 'today') {
+                    tabToday.className = "flex-1 py-1.5 text-xs font-bold rounded-md bg-[#073B21] text-white transition-all shadow-sm cursor-pointer";
+                    tabAllTime.className = "flex-1 py-1.5 text-xs font-bold rounded-md text-[#073B21]/70 hover:text-[#073B21] transition-all cursor-pointer";
+                } else {
+                    tabAllTime.className = "flex-1 py-1.5 text-xs font-bold rounded-md bg-[#073B21] text-white transition-all shadow-sm cursor-pointer";
+                    tabToday.className = "flex-1 py-1.5 text-xs font-bold rounded-md text-[#073B21]/70 hover:text-[#073B21] transition-all cursor-pointer";
+                }
+            }
+
+            const source = currentSidebarTab === 'today' ? dailyHighscores : allTimeHighscores;
+            const sorted = [...source].sort((a, b) => b.score - a.score).slice(0, 5);
+
+            if (sorted.length === 0) {
+                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">No runs recorded yet today. Be the first!</div>`;
+                return;
+            }
+
+            const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
+            listEl.innerHTML = sorted.map((entry, idx) => {
+                const isMe = playerProfile.name && entry.name.toLowerCase() === playerProfile.name.toLowerCase();
+                return `
+                    <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${isMe ? 'bg-[#E8F2EC] border-[#073B21]/40' : 'bg-slate-50/80 border-slate-200/70'}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-sm font-extrabold w-5 text-center shrink-0">${medals[idx] || (idx + 1)}</span>
+                            <div class="truncate">
+                                <div class="text-xs font-bold text-[#073B21] truncate">${escapeHtml(entry.name)} ${isMe ? '(You)' : ''}</div>
+                                <div class="text-[10px] text-slate-500">${entry.trailers || 0} trailers</div>
+                            </div>
+                        </div>
+                        <div class="text-xs font-black text-[#073B21] bg-white px-2 py-1 rounded-lg border border-[#073B21]/10 shrink-0">
+                            ${entry.score} pts
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAllTimeModal() {
+            const modalList = document.getElementById('allTimeModalList');
+            if (!modalList) return;
+
+            const sorted = [...allTimeHighscores].sort((a, b) => b.score - a.score).slice(0, 10);
+            const medals = ['🥇', '🥈', '🥉'];
+
+            modalList.innerHTML = sorted.map((entry, idx) => {
+                const isMe = playerProfile.name && entry.name.toLowerCase() === playerProfile.name.toLowerCase();
+                return `
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${idx === 0 ? 'bg-amber-50/90 border-amber-300' : isMe ? 'bg-[#E8F2EC] border-[#073B21]/40' : 'bg-slate-50 border-slate-200'}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-base font-black w-6 text-center shrink-0 text-[#073B21]">${medals[idx] || '#' + (idx + 1)}</span>
+                            <div class="truncate">
+                                <div class="text-sm font-extrabold text-[#073B21] truncate">${escapeHtml(entry.name)}</div>
+                                <div class="text-[11px] text-slate-500">${entry.trailers || 0} trailers • ${escapeHtml(entry.date || 'Record')}</div>
+                            </div>
+                        </div>
+                        <div class="text-sm font-black text-[#073B21] bg-white px-2.5 py-1 rounded-lg border border-[#073B21]/15 shrink-0">
+                            ${entry.score} pts
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLobby() {
+            const lobbyListEl = document.getElementById('lobbyPlayersList');
+            const lobbyCountEl = document.getElementById('lobbyCount');
+            if (!lobbyListEl) return;
+
+            if (lobbyCountEl) {
+                lobbyCountEl.textContent = `${lobbyPlayers.length} online`;
+            }
+
+            if (lobbyPlayers.length === 0) {
+                lobbyListEl.innerHTML = `<div class="text-xs text-slate-400 italic py-2">Enter your driver name to join the depot...</div>`;
+                return;
+            }
+
+            lobbyListEl.innerHTML = lobbyPlayers.map(p => {
+                const isDriving = p.status === 'driving';
+                return `
+                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70 text-xs">
+                        <div class="flex items-center gap-2 truncate">
+                            <span class="w-2 h-2 rounded-full ${isDriving ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400'}"></span>
+                            <span class="font-bold text-[#073B21] truncate">${escapeHtml(p.name)}</span>
+                        </div>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${isDriving ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">
+                            ${isDriving ? `Driving (${p.currentScore || 0}p)` : 'In Lobby'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.switchLeaderboardTab = function(tab) {
+            currentSidebarTab = tab;
+            renderHighscores();
+        };
+
+        window.openAllTimeModal = function() {
+            renderAllTimeModal();
+            const modal = document.getElementById('allTimeModal');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.closeAllTimeModal = function() {
+            const modal = document.getElementById('allTimeModal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        // =========================================================================
+        // 4. ENGLISH GRAMMAR QUESTION BANK
+        // =========================================================================
+        const GRAMMAR_QUESTIONS = [
+            {
+                category: "Subject-Verb Agreement",
+                question: "She ___ to school by bus every morning.",
+                options: ["go", "goes", "going", "gone"],
+                correct: 1,
+                explanation: "With third-person singular subjects (he, she, it), we add -es to 'go' → 'goes'."
+            },
+            {
+                category: "Past Simple Tense",
+                question: "Yesterday, our class ___ a museum in Stockholm.",
+                options: ["visit", "visits", "visited", "visiting"],
+                correct: 2,
+                explanation: "'Yesterday' signals a finished action in the past, so we use the past simple: 'visited'."
+            },
+            {
+                category: "Articles (a / an)",
+                question: "The driver waited for ___ hour at the border.",
+                options: ["a", "an", "the", "two"],
+                correct: 1,
+                explanation: "'Hour' starts with a silent 'h' and a vowel sound, so we use 'an'."
+            },
+            {
+                category: "Prepositions of Time",
+                question: "Our English lesson starts ___ 9 o'clock.",
+                options: ["in", "on", "at", "to"],
+                correct: 2,
+                explanation: "We use the preposition 'at' for specific clock times."
+            },
+            {
+                category: "Irregular Plurals",
+                question: "There are five ___ waiting at the crosswalk.",
+                options: ["child", "childs", "children", "childrens"],
+                correct: 2,
+                explanation: "'Children' is the irregular plural form of 'child'."
+            },
+            {
+                category: "Comparatives",
+                question: "A semi-truck is much ___ than a regular car.",
+                options: ["heavy", "heavier", "heaviest", "more heavy"],
+                correct: 1,
+                explanation: "For two-syllable adjectives ending in -y, change -y to -ier: 'heavier'."
+            },
+            {
+                category: "Pronouns (There / Their / They're)",
+                question: "The students parked ___ bicycles outside the school.",
+                options: ["there", "their", "they're", "theirs"],
+                correct: 1,
+                explanation: "'Their' is the possessive determiner showing ownership by the students."
+            },
+            {
+                category: "Present Continuous",
+                question: "Look! The truck ___ down the highway right now.",
+                options: ["drives", "drove", "is driving", "drive"],
+                correct: 2,
+                explanation: "Actions happening right now use 'am/is/are + -ing' → 'is driving'."
+            },
+            {
+                category: "Countable vs. Uncountable",
+                question: "How ___ fuel do we need for the trip?",
+                options: ["many", "much", "few", "several"],
+                correct: 1,
+                explanation: "'Fuel' is an uncountable noun, so we ask 'How much fuel?'."
+            },
+            {
+                category: "Irregular Verbs",
+                question: "Last week, I ___ an interesting book in English.",
+                options: ["readed", "reads", "read", "reading"],
+                correct: 2,
+                explanation: "The past simple of 'read' is spelled the same ('read') and pronounced like 'red'."
+            },
+            {
+                category: "Prepositions of Place",
+                question: "Vidar Ljung is located ___ Eskilstuna.",
+                options: ["at", "on", "in", "into"],
+                correct: 2,
+                explanation: "We use 'in' for cities, towns, and countries."
+            },
+            {
+                category: "Modal Verbs",
+                question: "You ___ wear a seatbelt when driving a truck.",
+                options: ["must", "musts", "must to", "musting"],
+                correct: 0,
+                explanation: "Modal verbs like 'must' do not take -s or 'to' after them."
+            }
+        ];
+
+        // =========================================================================
+        // 5. TRUCK SNAKE GAME ENGINE
+        // =========================================================================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+
+        const GRID_SIZE = 20;
+        const ITEMS_PER_GRAMMAR = 7;
+        const CARGO_EMOJIS = [
+            { emoji: '⛽', bg: '#FEE2E2', ring: '#EF4444' },
+            { emoji: '🚨', bg: '#FFEDD5', ring: '#F97316' },
+            { emoji: '🚦', bg: '#FEF3C7', ring: '#EAB308' },
+            { emoji: '🚧', bg: '#E0F2FE', ring: '#0284C7' },
+            { emoji: '🔋', bg: '#DCFCE7', ring: '#16A34A' }
+        ];
+
+        let truck = [];
+        let dir = { x: 1, y: 0 };
+        let nextDir = { x: 1, y: 0 };
+        let cargo = { x: 12, y: 10, item: CARGO_EMOJIS[0] };
+        let score = 0;
+        let grammarStreakCount = 0;
+        let gameState = 'lobby'; // 'lobby' | 'playing' | 'grammar' | 'countdown' | 'gameover'
+        let countdownVal = 3;
+        let gameInterval = null;
+        let countdownInterval = null;
+        let usedQuestionIndices = [];
+
+        function updateHud() {
+            const scoreEl = document.getElementById('hudScore');
+            const trailersEl = document.getElementById('hudTrailers');
+            const dotsEl = document.getElementById('grammarDots');
+            const countTextEl = document.getElementById('grammarCountText');
+
+            if (scoreEl) scoreEl.textContent = score;
+            if (trailersEl) trailersEl.textContent = Math.max(0, truck.length - 1);
+            if (countTextEl) countTextEl.textContent = `${grammarStreakCount} / ${ITEMS_PER_GRAMMAR}`;
+
+            if (dotsEl) {
+                let html = '';
+                for (let i = 0; i < ITEMS_PER_GRAMMAR; i++) {
+                    const filled = i < grammarStreakCount;
+                    html += `<span class="w-2.5 h-2.5 rounded-full transition-all ${filled ? 'bg-[#073B21] scale-110' : 'bg-[#073B21]/20'}"></span>`;
+                }
+                dotsEl.innerHTML = html;
+            }
+        }
+
+        function spawnCargo() {
+            let valid = false;
+            let cx = 10;
+            let cy = 10;
+            while (!valid) {
+                cx = Math.floor(Math.random() * GRID_SIZE);
+                cy = Math.floor(Math.random() * GRID_SIZE);
+                valid = !truck.some(seg => seg.x === cx && seg.y === cy);
+            }
+            const item = CARGO_EMOJIS[Math.floor(Math.random() * CARGO_EMOJIS.length)];
+            cargo = { x: cx, y: cy, item };
+        }
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const size = Math.min(rect.width, rect.height || rect.width);
+            if (size > 0) {
+                canvas.width = size;
+                canvas.height = size;
+                drawGame();
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function startNewGame() {
+            const nameInput = document.getElementById('playerNameInput');
+            const enteredName = nameInput ? nameInput.value.trim() : '';
+            if (!enteredName) {
+                if (nameInput) {
+                    nameInput.focus();
+                    nameInput.classList.add('ring-2', 'ring-red-500');
+                    setTimeout(() => nameInput.classList.remove('ring-2', 'ring-red-500'), 1200);
+                }
+                return;
+            }
+
+            playerProfile.name = enteredName;
+            playerProfile.currentScore = 0;
+            playerProfile.status = 'driving';
+            syncPlayerPresence();
+
+            const startOverlay = document.getElementById('startOverlay');
+            const gameOverOverlay = document.getElementById('gameOverOverlay');
+            const grammarModal = document.getElementById('grammarModal');
+            if (startOverlay) startOverlay.classList.add('hidden');
+            if (gameOverOverlay) gameOverOverlay.classList.add('hidden');
+            if (grammarModal) grammarModal.classList.add('hidden');
+
+            truck = [
+                { x: 6, y: 10 },
+                { x: 5, y: 10 },
+                { x: 4, y: 10 }
+            ];
+            dir = { x: 1, y: 0 };
+            nextDir = { x: 1, y: 0 };
+            score = 0;
+            grammarStreakCount = 0;
+            gameState = 'playing';
+
+            spawnCargo();
+            updateHud();
+            resizeCanvas();
+
+            if (gameInterval) clearInterval(gameInterval);
+            gameInterval = setInterval(gameTick, 135);
+        }
+
+        function triggerGrammarChallenge() {
+            gameState = 'grammar';
+            if (usedQuestionIndices.length >= GRAMMAR_QUESTIONS.length) {
+                usedQuestionIndices = [];
+            }
+            let qIndex;
+            do {
+                qIndex = Math.floor(Math.random() * GRAMMAR_QUESTIONS.length);
+            } while (usedQuestionIndices.includes(qIndex));
+            usedQuestionIndices.push(qIndex);
+
+            const q = GRAMMAR_QUESTIONS[qIndex];
+            const modal = document.getElementById('grammarModal');
+            const catEl = document.getElementById('grammarCategory');
+            const qEl = document.getElementById('grammarQuestionText');
+            const optsEl = document.getElementById('grammarOptions');
+            const feedbackEl = document.getElementById('grammarFeedback');
+            const continueBtn = document.getElementById('grammarContinueBtn');
+
+            if (catEl) catEl.textContent = q.category;
+            if (qEl) qEl.textContent = q.question;
+            if (feedbackEl) {
+                feedbackEl.classList.add('hidden');
+                feedbackEl.innerHTML = '';
+            }
+            if (continueBtn) continueBtn.classList.add('hidden');
+
+            if (optsEl) {
+                optsEl.innerHTML = q.options.map((opt, idx) => `
+                    <button type="button" data-idx="${idx}" class="grammar-opt-btn w-full text-left px-4 py-3 rounded-xl border-2 border-slate-200 hover:border-[#073B21] hover:bg-[#E8F2EC]/60 font-bold text-sm text-[#073B21] transition-all flex items-center gap-3 cursor-pointer">
+                        <span class="w-6 h-6 rounded-full bg-[#073B21]/10 text-[#073B21] flex items-center justify-center text-xs font-black">${String.fromCharCode(65 + idx)}</span>
+                        <span>${escapeHtml(opt)}</span>
+                    </button>
+                `).join('');
+
+                optsEl.querySelectorAll('.grammar-opt-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const chosen = Number(btn.getAttribute('data-idx'));
+                        const isCorrect = chosen === q.correct;
+
+                        optsEl.querySelectorAll('.grammar-opt-btn').forEach((b, bIdx) => {
+                            b.disabled = true;
+                            if (bIdx === q.correct) {
+                                b.className = "w-full text-left px-4 py-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm text-emerald-900 flex items-center gap-3";
+                            } else if (bIdx === chosen && !isCorrect) {
+                                b.className = "w-full text-left px-4 py-3 rounded-xl border-2 border-red-500 bg-red-50 font-bold text-sm text-red-900 flex items-center gap-3";
+                            } else {
+                                b.className = "w-full text-left px-4 py-3 rounded-xl border-2 border-slate-100 bg-slate-50 opacity-60 font-bold text-sm text-slate-500 flex items-center gap-3";
+                            }
+                        });
+
+                        if (isCorrect) {
+                            score += 50;
+                            playerProfile.currentScore = score;
+                            syncPlayerPresence();
+                            updateHud();
+                        }
+
+                        if (feedbackEl) {
+                            feedbackEl.classList.remove('hidden');
+                            feedbackEl.className = `mt-4 p-3.5 rounded-xl border text-xs ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}`;
+                            feedbackEl.innerHTML = `
+                                <div class="font-black text-sm mb-1">${isCorrect ? '✅ Spot on! +50 Bonus Points!' : '💡 Good try! Here is the rule:'}</div>
+                                <div>${escapeHtml(q.explanation)}</div>
+                            `;
+                        }
+                        if (continueBtn) continueBtn.classList.remove('hidden');
+                    });
+                });
+            }
+
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function resumeWithCountdown() {
+            const modal = document.getElementById('grammarModal');
+            if (modal) modal.classList.add('hidden');
+
+            grammarStreakCount = 0;
+            updateHud();
+            gameState = 'countdown';
+            countdownVal = 3;
+            drawGame();
+
+            if (countdownInterval) clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                countdownVal -= 1;
+                if (countdownVal > 0) {
+                    drawGame();
+                } else {
+                    clearInterval(countdownInterval);
+                    gameState = 'playing';
+                    drawGame();
+                }
+            }, 750);
+        }
+
+        function endGame() {
+            gameState = 'gameover';
+            if (gameInterval) clearInterval(gameInterval);
+
+            const trailersCount = Math.max(0, truck.length - 1);
+            playerProfile.status = 'lobby';
+            playerProfile.currentScore = score;
+            syncPlayerPresence();
+            submitHighscore(score, trailersCount);
+
+            const finalScoreEl = document.getElementById('finalScoreDisplay');
+            const finalTrailersEl = document.getElementById('finalTrailersDisplay');
+            const gameOverOverlay = document.getElementById('gameOverOverlay');
+
+            if (finalScoreEl) finalScoreEl.textContent = score;
+            if (finalTrailersEl) finalTrailersEl.textContent = trailersCount;
+            if (gameOverOverlay) gameOverOverlay.classList.remove('hidden');
+        }
+
+        function gameTick() {
+            if (gameState !== 'playing') return;
+
+            dir = { ...nextDir };
+            const head = truck[0];
+            const newHead = { x: head.x + dir.x, y: head.y + dir.y };
+
+            // Wall collision check
+            if (
+                newHead.x < 0 ||
+                newHead.x >= GRID_SIZE ||
+                newHead.y < 0 ||
+                newHead.y >= GRID_SIZE
+            ) {
+                endGame();
+                return;
+            }
+
+            // Self collision check
+            if (truck.some(seg => seg.x === newHead.x && seg.y === newHead.y)) {
+                endGame();
+                return;
+            }
+
+            truck.unshift(newHead);
+
+            // Check if truck ate the cargo item
+            if (newHead.x === cargo.x && newHead.y === cargo.y) {
+                score += 15;
+                grammarStreakCount += 1;
+                playerProfile.currentScore = score;
+                syncPlayerPresence();
+                updateHud();
+                spawnCargo();
+
+                if (grammarStreakCount >= ITEMS_PER_GRAMMAR) {
+                    drawGame();
+                    triggerGrammarChallenge();
+                    return;
+                }
+            } else {
+                truck.pop();
+            }
+
+            drawGame();
+        }
+
+        function drawGame() {
+            if (!ctx || !canvas) return;
+            const w = canvas.width;
+            const h = canvas.height;
+            const cell = w / GRID_SIZE;
+
+            // Clear background
+            ctx.fillStyle = '#F7FAF8';
+            ctx.fillRect(0, 0, w, h);
+
+            // Subtle asphalt / road grid
+            ctx.strokeStyle = 'rgba(7, 59, 33, 0.06)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= GRID_SIZE; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * cell, 0);
+                ctx.lineTo(i * cell, h);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(0, i * cell);
+                ctx.lineTo(w, i * cell);
+                ctx.stroke();
+            }
+
+            // Draw colorful road cargo item with vibrant circular badge
+            if (cargo && cargo.item) {
+                const cx = cargo.x * cell + cell / 2;
+                const cy = cargo.y * cell + cell / 2;
+                const radius = cell * 0.44;
+
+                ctx.save();
+                ctx.fillStyle = cargo.item.bg;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = cargo.item.ring;
+                ctx.stroke();
+
+                ctx.font = `${Math.floor(cell * 0.62)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(cargo.item.emoji, cx, cy + 1);
+                ctx.restore();
+            }
+
+            // Draw trailers (from tail to front) with wheels, roof ribs & hitches
+            for (let i = truck.length - 1; i >= 1; i--) {
+                const seg = truck[i];
+                const prev = truck[i - 1];
+                const cx = seg.x * cell + cell / 2;
+                const cy = seg.y * cell + cell / 2;
+                const pcx = prev.x * cell + cell / 2;
+                const pcy = prev.y * cell + cell / 2;
+
+                // Draw metallic trailer hitch connecting to the segment ahead
+                ctx.save();
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = Math.max(3, cell * 0.14);
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo((cx + pcx) / 2, (cy + pcy) / 2);
+                ctx.stroke();
+
+                // Determine orientation of trailer segment
+                const isHorizontal = prev.x !== seg.x;
+                const angle = isHorizontal ? 0 : Math.PI / 2;
+
+                ctx.translate(cx, cy);
+                ctx.rotate(angle);
+
+                const tLen = cell * 0.82;
+                const tWid = cell * 0.66;
+
+                // Trailer wheels (4 dark tires sticking out slightly)
+                ctx.fillStyle = '#0F172A';
+                const wheelW = tLen * 0.22;
+                const wheelH = tWid * 0.16;
+                ctx.fillRect(-tLen * 0.34, -tWid / 2 - wheelH * 0.65, wheelW, wheelH);
+                ctx.fillRect(tLen * 0.12, -tWid / 2 - wheelH * 0.65, wheelW, wheelH);
+                ctx.fillRect(-tLen * 0.34, tWid / 2 - wheelH * 0.35, wheelW, wheelH);
+                ctx.fillRect(tLen * 0.12, tWid / 2 - wheelH * 0.35, wheelW, wheelH);
+
+                // Trailer cargo box body
+                ctx.fillStyle = i % 2 === 0 ? '#14532D' : '#1B6B3F';
+                ctx.beginPath();
+                ctx.roundRect(-tLen / 2, -tWid / 2, tLen, tWid, 4);
+                ctx.fill();
+
+                ctx.strokeStyle = '#DCFCE7';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Roof ribbing & Vidar Ljung stripe
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+                ctx.fillRect(-tLen * 0.35, -tWid * 0.14, tLen * 0.7, tWid * 0.28);
+
+                // Red rear tail lights on the last trailer
+                if (i === truck.length - 1) {
+                    const tailDir = (seg.x - prev.x) !== 0 ? Math.sign(seg.x - prev.x) : Math.sign(seg.y - prev.y);
+                    const backX = tailDir >= 0 ? tLen / 2 - 2.5 : -tLen / 2 + 0.5;
+                    ctx.fillStyle = '#EF4444';
+                    ctx.fillRect(backX, -tWid * 0.36, 2, tWid * 0.2);
+                    ctx.fillRect(backX, tWid * 0.16, 2, tWid * 0.2);
+                }
+
+                ctx.restore();
+            }
+
+            // Draw Detailed Semi-Truck Cab (head)
+            if (truck.length > 0) {
+                const head = truck[0];
+                const cx = head.x * cell + cell / 2;
+                const cy = head.y * cell + cell / 2;
+
+                let angle = 0;
+                if (dir.x === 1) angle = 0;
+                else if (dir.x === -1) angle = Math.PI;
+                else if (dir.y === 1) angle = Math.PI / 2;
+                else if (dir.y === -1) angle = -Math.PI / 2;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(angle);
+
+                const cabLen = cell * 0.88;
+                const cabWid = cell * 0.72;
+
+                // Front & Rear Truck Tires
+                ctx.fillStyle = '#0F172A';
+                const wLen = cabLen * 0.22;
+                const wWid = cabWid * 0.16;
+                ctx.fillRect(-cabLen * 0.36, -cabWid / 2 - wWid * 0.65, wLen, wWid);
+                ctx.fillRect(cabLen * 0.12, -cabWid / 2 - wWid * 0.65, wLen, wWid);
+                ctx.fillRect(-cabLen * 0.36, cabWid / 2 - wWid * 0.35, wLen, wWid);
+                ctx.fillRect(cabLen * 0.12, cabWid / 2 - wWid * 0.35, wLen, wWid);
+
+                // Side Rearview Mirrors
+                ctx.fillStyle = '#073B21';
+                ctx.fillRect(cabLen * 0.08, -cabWid / 2 - 3, 3, 3);
+                ctx.fillRect(cabLen * 0.08, cabWid / 2, 3, 3);
+
+                // Rear Chassis / Fifth-wheel coupling plate
+                ctx.fillStyle = '#1E293B';
+                ctx.fillRect(-cabLen / 2, -cabWid * 0.36, cabLen * 0.35, cabWid * 0.72);
+
+                // Main Forest Green Truck Cab & Hood
+                ctx.fillStyle = '#073B21';
+                ctx.beginPath();
+                ctx.roundRect(-cabLen * 0.22, -cabWid / 2, cabLen * 0.72, cabWid, [4, 7, 7, 4]);
+                ctx.fill();
+
+                ctx.strokeStyle = '#A7F3D0';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Panoramic Windshield
+                ctx.fillStyle = '#BAE6FD';
+                ctx.beginPath();
+                ctx.roundRect(cabLen * 0.14, -cabWid * 0.36, cabLen * 0.18, cabWid * 0.72, 2.5);
+                ctx.fill();
+
+                // Engine Hood Center Grille Line
+                ctx.fillStyle = '#10B981';
+                ctx.fillRect(cabLen * 0.35, -cabWid * 0.18, cabLen * 0.12, cabWid * 0.36);
+
+                // Bright Yellow/White Headlights + subtle light beams
+                ctx.fillStyle = '#FEF08A';
+                ctx.fillRect(cabLen * 0.46, -cabWid * 0.36, 3, cabWid * 0.2);
+                ctx.fillRect(cabLen * 0.46, cabWid * 0.16, 3, cabWid * 0.2);
+
+                ctx.fillStyle = 'rgba(254, 240, 138, 0.25)';
+                ctx.beginPath();
+                ctx.moveTo(cabLen * 0.5, -cabWid * 0.32);
+                ctx.lineTo(cabLen * 0.78, -cabWid * 0.48);
+                ctx.lineTo(cabLen * 0.78, -cabWid * 0.12);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(cabLen * 0.5, cabWid * 0.32);
+                ctx.lineTo(cabLen * 0.78, cabWid * 0.12);
+                ctx.lineTo(cabLen * 0.78, cabWid * 0.48);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // Draw 3... 2... 1... countdown overlay after grammar question
+            if (gameState === 'countdown') {
+                ctx.save();
+                ctx.fillStyle = 'rgba(7, 59, 33, 0.55)';
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.16, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#073B21';
+                ctx.font = `900 ${Math.floor(Math.min(w, h) * 0.15)}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(countdownVal), w / 2, h / 2 + 2);
+                ctx.restore();
+            }
+        }
+
+        function setDirection(nx, ny) {
+            if (gameState !== 'playing' && gameState !== 'countdown') return;
+            if (nx !== 0 && dir.x === -nx) return;
+            if (ny !== 0 && dir.y === -ny) return;
+            nextDir = { x: nx, y: ny };
+        }
+
+        // Keyboard controls
+        window.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key) && gameState === 'playing') {
+                e.preventDefault();
+            }
+            if (key === 'arrowup' || key === 'w') setDirection(0, -1);
+            if (key === 'arrowdown' || key === 's') setDirection(0, 1);
+            if (key === 'arrowleft' || key === 'a') setDirection(-1, 0);
+            if (key === 'arrowright' || key === 'd') setDirection(1, 0);
+        });
+
+        // Touch swipe controls on canvas
+        let touchStartX = 0;
+        let touchStartY = 0;
+        if (canvas) {
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', (e) => {
+                if (e.changedTouches.length > 0) {
+                    const dx = e.changedTouches[0].clientX - touchStartX;
+                    const dy = e.changedTouches[0].clientY - touchStartY;
+                    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 20) {
+                        setDirection(dx > 0 ? 1 : -1, 0);
+                    } else if (Math.abs(dy) > 20) {
+                        setDirection(0, dy > 0 ? 1 : -1);
+                    }
+                }
+            }, { passive: true });
+        }
+
+        // Wire up buttons & form submissions
+        const startForm = document.getElementById('startForm');
+        if (startForm) {
+            startForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                startNewGame();
+            });
+        }
+
+        const startBtn = document.getElementById('startGameBtn');
+        if (startBtn) {
+            startBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                startNewGame();
+            });
+        }
+
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        if (playAgainBtn) {
+            playAgainBtn.addEventListener('click', () => {
+                startNewGame();
+            });
+        }
+
+        const continueBtn = document.getElementById('grammarContinueBtn');
+        if (continueBtn) {
+            continueBtn.addEventListener('click', () => {
+                resumeWithCountdown();
+            });
+        }
+
+        document.querySelectorAll('[data-dir]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const d = btn.getAttribute('data-dir');
+                if (d === 'up') setDirection(0, -1);
+                if (d === 'down') setDirection(0, 1);
+                if (d === 'left') setDirection(-1, 0);
+                if (d === 'right') setDirection(1, 0);
+            });
+        });
+
+        // Initial render & start live cloud sync
+        renderHighscores();
+        renderAllTimeModal();
+        renderLobby();
+        resizeCanvas();
+        initMultiplayerSync();
+    </script>
+</body>
+</html>
